@@ -50,3 +50,6 @@ next-env.d.ts
 **/.hallmark/
 /test-results/
 /playwright-report/
+
+.vercel
+.env*

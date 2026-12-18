@@ -5,7 +5,7 @@ Tell it what happened at the stall; it writes a slip; the slip goes in your book
 
 Built during **Zura Hack: Beta Edition** (December 2026), AI and agents track.
 
-- Live: _link added after deploy_
+- Live: https://owobook-lemon.vercel.app
 - Demo video: _link added after upload_
 
 | Landing | Slip | In the book | Reminder | Summary |
