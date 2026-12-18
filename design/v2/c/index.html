@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwoBook: ask your book how market went</title>
+<meta name="description" content="OwoBook keeps the book for a Nigerian market trader: say what you sold in Pidgin, confirm the slip, ask the book anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="#main" aria-label="OwoBook, home">OwoBook</a>
+    <button class="cmd" type="button" data-ask-focus aria-label="Ask the example book a question">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Ask the book</span>
+      <kbd>/</kbd>
+    </button>
+    <nav class="nav__links" aria-label="Page">
+      <a href="#page">The book</a>
+      <a href="#slip">The slip</a>
+      <a href="#rules">Rules</a>
+      <a href="https://github.com/duongnq2798/owobook">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero: Settled. Text on the left, the Ask screen at phone size on the right. -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-h">Ask your book how market went.</h1>
+      <p class="lead">Say what you sold in Pidgin. The book counts and answers.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#ask">Try the demo shop</a>
+        <a class="btn" href="#status">Open my own book</a>
+      </div>
+    </div>
+
+    <figure class="phone" id="ask" data-slot="hero" data-kind="product" data-alt="The Ask the book screen of the running app, Example shop, answering How market be today" aria-label="Example shop: the Ask the book screen">
+      <div class="app">
+        <div class="app__bar">
+          <span class="app__shop">Example shop</span>
+          <span class="app__tab">Ask the book</span>
+        </div>
+
+        <div class="app__thread" aria-live="polite" data-answer-host>
+          <p class="bubble" data-q>How market be today?</p>
+
+          <div class="reply" data-a="today">
+            <p class="say">Market good today. Na rice carry the day.</p>
+            <div class="day">
+              <p class="day__head"><span>Today</span><span>Thu 17 Dec</span></p>
+              <dl class="tally">
+                <div><dt>Sales</dt><dd class="fig">₦128,000</dd></div>
+                <div><dt>Spent</dt><dd class="fig">₦74,500</dd></div>
+                <div class="tally__lead"><dt>Profit, estimated</dt><dd class="fig">₦53,500</dd></div>
+                <div><dt>Owed to you</dt><dd class="fig">₦37,000</dd></div>
+                <div><dt>Top item</dt><dd>Rice, 5 bags</dd></div>
+              </dl>
+              <p class="src">From 14 entries in your book. <a href="#page">See them</a></p>
+            </div>
+          </div>
+
+          <div class="reply" data-a="owe" hidden>
+            <p class="say">Two people dey owe you.</p>
+            <div class="day">
+              <p class="day__head"><span>Owed to you</span><span class="fig">₦37,000</span></p>
+              <ul class="debts">
+                <li><span class="debts__who">Mama Ngozi<small>Due Friday</small></span><span class="fig">₦25,000</span><a class="chip chip--act" href="#remind">Remind</a></li>
+                <li><span class="debts__who">Brother Tunde<small>No date given</small></span><span class="fig">₦12,000</span><a class="chip chip--act" href="#remind">Remind</a></li>
+              </ul>
+              <p class="src">From 2 credit entries in your book.</p>
+            </div>
+          </div>
+
+          <div class="reply" data-a="week" hidden>
+            <p class="say">This week, Thursday na your best day.</p>
+            <div class="day">
+              <p class="day__head"><span>Mon 14 to Thu 17 Dec</span><span>Profit, est.</span></p>
+              <table class="week">
+                <thead><tr><th scope="col">Day</th><th scope="col">Sales</th><th scope="col">Spent</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Mon</th><td class="fig">₦96,000</td><td class="fig">₦61,000</td></tr>
+                  <tr><th scope="row">Tue</th><td class="fig">₦101,500</td><td class="fig">₦70,500</td></tr>
+                  <tr><th scope="row">Wed</th><td class="fig">₦87,000</td><td class="fig">₦62,000</td></tr>
+                  <tr><th scope="row">Thu</th><td class="fig">₦128,000</td><td class="fig">₦74,500</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">Total</th><td class="fig">₦412,500</td><td class="fig">₦268,000</td></tr></tfoot>
+              </table>
+              <p class="src">Profit, estimated: <span class="fig">₦144,500</span>. From 51 entries.</p>
+            </div>
+          </div>
+
+          <div class="reply" data-a="none" hidden>
+            <p class="say">I no see am for your book. I fit answer only from entries wey you don confirm.</p>
+          </div>
+        </div>
+
+        <div class="app__chips" role="group" aria-label="Ask next">
+          <button class="chip" type="button" data-ask="today" aria-pressed="true">How market be today?</button>
+          <button class="chip" type="button" data-ask="owe" aria-pressed="false">Who dey owe me?</button>
+          <button class="chip" type="button" data-ask="week" aria-pressed="false">This week?</button>
+        </div>
+
+        <form class="app__ask" data-ask-form>
+          <label class="visually-hidden" for="ask-input">Ask the example book</label>
+          <input id="ask-input" name="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ask the book…">
+          <button class="app__send" type="submit" aria-label="Ask">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </button>
+        </form>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- The day's page: the 14 lines, traced from each total. -->
+<section class="row row--lead" id="page" aria-labelledby="page-h">
+  <div class="container split split--5-7">
+    <div class="split__text">
+      <h2 id="page-h">Every naira points to a line.</h2>
+      <p class="lead">Tap a total to light its lines.</p>
+      <p class="note">The server adds. Claude only says it.</p>
+    </div>
+
+    <figure class="sheet sheet--book" data-slot="page" data-kind="product" data-alt="The book view of Example shop for one day, fourteen entries">
+      <div class="sheet__head">
+        <p class="sheet__title">Example shop</p>
+        <p class="sheet__date">Thursday 17 Dec</p>
+      </div>
+      <div class="totals" role="group" aria-label="Trace a total">
+        <button class="total" type="button" data-trace="sale" aria-pressed="false"><span>Sales</span><span class="fig">₦128,000</span></button>
+        <button class="total" type="button" data-trace="spent" aria-pressed="false"><span>Spent</span><span class="fig">₦74,500</span></button>
+        <button class="total" type="button" data-trace="owed" aria-pressed="false"><span>Owed</span><span class="fig">₦37,000</span></button>
+      </div>
+      <table class="book" data-book>
+        <thead><tr><th scope="col">Entry</th><th scope="col" class="r">Amount</th></tr></thead>
+        <tbody>
+          <tr data-k="spent"><td>Market ticket</td><td class="fig r">₦1,000</td></tr>
+          <tr data-k="spent"><td>Tomato paste, 3 cartons</td><td class="fig r">₦48,000</td></tr>
+          <tr data-k="spent"><td>Truck pusher</td><td class="fig r">₦2,500</td></tr>
+          <tr data-k="sale"><td>Rice, 2 bags</td><td class="fig r">₦30,000</td></tr>
+          <tr data-k="sale"><td>Rice, 3 bags, Mama Ngozi</td><td class="fig r">₦45,000</td></tr>
+          <tr data-k="owed"><td>Mama Ngozi, balance<small>On credit, due Friday</small></td><td class="fig r">₦25,000</td></tr>
+          <tr data-k="spent"><td>Sugar, 10 packs</td><td class="fig r">₦15,000</td></tr>
+          <tr data-k="sale"><td>Tomato paste, 1 carton</td><td class="fig r">₦16,500</td></tr>
+          <tr data-k="spent"><td>Food</td><td class="fig r">₦3,500</td></tr>
+          <tr data-k="sale"><td>Vegetable oil, 1 keg, Brother Tunde</td><td class="fig r">₦28,000</td></tr>
+          <tr data-k="owed"><td>Brother Tunde, balance<small>On credit</small></td><td class="fig r">₦12,000</td></tr>
+          <tr data-k="sale"><td>Sugar, 5 packs</td><td class="fig r">₦8,500</td></tr>
+          <tr data-k="spent"><td>Nylon bags</td><td class="fig r">₦1,500</td></tr>
+          <tr data-k="spent"><td>Keke home</td><td class="fig r">₦3,000</td></tr>
+        </tbody>
+      </table>
+      <p class="sheet__foot" data-trace-out aria-live="polite">14 entries.</p>
+    </figure>
+  </div>
+</section>
+
+<!-- The line, the slip, the confirm. -->
+<section class="row" id="slip" aria-labelledby="slip-h">
+  <div class="container split split--4-8">
+    <div class="split__text">
+      <h2 id="slip-h">Say it once. Check the slip.</h2>
+      <p class="lead">Nothing enters the book until you tap Confirm.</p>
+    </div>
+
+    <figure class="flow" data-slot="slip" data-kind="product" data-alt="One line typed in Pidgin, the slip OwoBook proposes, and the two entries written after Confirm">
+      <ol class="flow__steps">
+        <li class="flow__step">
+          <p class="flow__label">You say</p>
+          <p class="line">I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday.</p>
+        </li>
+        <li class="flow__step">
+          <p class="flow__label">The slip</p>
+          <div class="slip">
+            <dl class="slip__lines">
+              <div><dt>Sale<small>Rice, 3 bags, Mama Ngozi</small></dt><dd class="fig">₦45,000</dd></div>
+              <div><dt>Paid now</dt><dd class="fig">₦20,000</dd></div>
+              <div><dt>Mama Ngozi owes<small>Due Friday</small></dt><dd class="fig">₦25,000</dd></div>
+            </dl>
+            <p class="slip__acts"><span class="mock mock--primary">Confirm</span><span class="mock">Fix</span></p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <p class="flow__label">In the book</p>
+          <ul class="written">
+            <li><span>Rice, 3 bags, Mama Ngozi</span><span class="fig r">₦45,000</span></li>
+            <li><span>Mama Ngozi, balance</span><span class="fig r">₦25,000</span></li>
+          </ul>
+        </li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<!-- Six rules, each with the behaviour that keeps it. -->
+<section class="row row--well" id="rules" aria-labelledby="rules-h">
+  <div class="container split split--5-7 rules" data-switch>
+    <div class="split__text">
+      <h2 id="rules-h">Six rules the code keeps.</h2>
+      <div class="tabs" role="tablist" aria-label="Rules" aria-orientation="vertical">
+        <button role="tab" type="button" id="r1" aria-controls="p1" aria-selected="true">Confirm before it saves</button>
+        <button role="tab" type="button" id="r2" aria-controls="p2" aria-selected="false" tabindex="-1">Figures from the book</button>
+        <button role="tab" type="button" id="r3" aria-controls="p3" aria-selected="false" tabindex="-1">Unclear line, it asks</button>
+        <button role="tab" type="button" id="r4" aria-controls="p4" aria-selected="false" tabindex="-1">Counted in kobo</button>
+        <button role="tab" type="button" id="r5" aria-controls="p5" aria-selected="false" tabindex="-1">Reminders go from you</button>
+        <button role="tab" type="button" id="r6" aria-controls="p6" aria-selected="false" tabindex="-1">Your demo shop is yours</button>
+      </div>
+    </div>
+
+    <div class="panels">
+      <section class="panel" role="tabpanel" id="p1" aria-labelledby="r1">
+        <h3>The agent proposes. You write.</h3>
+        <dl class="behave">
+          <div><dt>You tap Confirm</dt><dd>The slip is written once</dd></div>
+          <div><dt>You tap it again</dt><dd>Nothing added</dd></div>
+          <div><dt>You tap Fix</dt><dd>You edit the slip</dd></div>
+        </dl>
+      </section>
+      <section class="panel" role="tabpanel" id="p2" aria-labelledby="r2" hidden>
+        <h3>Claude phrases. The server counts.</h3>
+        <dl class="behave">
+          <div><dt>Sales today</dt><dd><span class="fig">5</span> saved lines, added by the server</dd></div>
+          <div><dt>What Claude says</dt><dd>“Market good today.”</dd></div>
+          <div><dt>A figure not in the book</dt><dd>It cannot say one</dd></div>
+        </dl>
+      </section>
+      <section class="panel" role="tabpanel" id="p3" aria-labelledby="r3" hidden>
+        <h3>No price, no guess.</h3>
+        <dl class="behave">
+          <div><dt>You type</dt><dd>“I sell rice give Brother Tunde”</dd></div>
+          <div><dt>OwoBook asks</dt><dd>“How much you sell am?”</dd></div>
+          <div><dt>Saved</dt><dd>Nothing, until you answer</dd></div>
+        </dl>
+      </section>
+      <section class="panel" role="tabpanel" id="p4" aria-labelledby="r4" hidden>
+        <h3>Whole kobo, no drift.</h3>
+        <dl class="behave">
+          <div><dt>Stored</dt><dd class="fig">4,500,000 kobo</dd></div>
+          <div><dt>Shown</dt><dd class="fig">₦45,000</dd></div>
+          <div><dt>Rounding</dt><dd>None, ever</dd></div>
+        </dl>
+      </section>
+      <section class="panel" role="tabpanel" id="p5" aria-labelledby="r5" hidden>
+        <h3>OwoBook never texts your customers.</h3>
+        <dl class="behave">
+          <div><dt>You tap Remind</dt><dd>WhatsApp opens with the text</dd></div>
+          <div><dt>Who sends</dt><dd>You, from your own phone</dd></div>
+          <div><dt>OwoBook sends</dt><dd>Nothing</dd></div>
+        </dl>
+      </section>
+      <section class="panel" role="tabpanel" id="p6" aria-labelledby="r6" hidden>
+        <h3>A private copy for every visitor.</h3>
+        <dl class="behave">
+          <div><dt>You open the demo</dt><dd>Your own copy of Example shop</dd></div>
+          <div><dt>Other visitors see</dt><dd>Their copy, never yours</dd></div>
+          <div><dt>After 24 h</dt><dd>Deleted</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- The reminder. -->
+<section class="row row--gap-l" id="remind" aria-labelledby="remind-h">
+  <div class="container split split--6-6">
+    <div class="split__text">
+      <h2 id="remind-h">A reminder Mama Ngozi won’t mind.</h2>
+      <p class="lead">Polite Pidgin, the right amount, sent by you on WhatsApp.</p>
+    </div>
+
+    <figure class="sheet remind" data-slot="remind" data-kind="product" data-alt="The debtor line for Mama Ngozi and the reminder draft OwoBook opens in WhatsApp">
+      <div class="debtor">
+        <p class="debtor__who">Mama Ngozi<small>Rice, 3 bags. Due Friday</small></p>
+        <p class="fig debtor__amt">₦25,000</p>
+      </div>
+      <blockquote class="draft">
+        <p>Good evening Ma. Na Example shop. Abeg, remember the ₦25,000 balance for the 3 bags of rice. You talk say Friday. Thank you, God bless.</p>
+      </blockquote>
+      <p class="remind__acts">
+        <span class="mock mock--wa"><img src="icons/whatsapp.svg" alt="" width="20" height="20">Open in WhatsApp</span>
+        <span class="remind__note">You press send.</span>
+      </p>
+    </figure>
+  </div>
+</section>
+
+<!-- Honest status, and the action again. -->
+<section class="band" id="status" aria-labelledby="status-h">
+  <div class="container split split--5-7">
+    <div class="split__text">
+      <h2 id="status-h">Beta, free and open.</h2>
+      <p class="lead">Beta. Free. Your book stays yours; demo shops are wiped after 24 h.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#ask">Try the demo shop</a>
+      </div>
+      <form class="signin" data-endpoint="" novalidate>
+        <label for="email">Or open your own book</label>
+        <div class="signin__row">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          <button class="btn btn--on-ink" type="submit">Open my book</button>
+        </div>
+        <p class="signin__help" id="email-help" aria-live="polite"></p>
+      </form>
+    </div>
+    <dl class="facts">
+      <div>
+        <dt>Built at</dt>
+        <dd><a href="https://www.zura.com.ng/hackathon/beta-edition">Zura Hack: Beta Edition</a>, AI and agents track, 7 to 20 Dec 2026</dd>
+      </div>
+      <div>
+        <dt>Source</dt>
+        <dd><img class="ic ic--inv" src="icons/github.svg" alt="" width="20" height="20"><a href="https://github.com/duongnq2798/owobook">duongnq2798/owobook</a>, MIT licence</dd>
+      </div>
+      <div>
+        <dt>The agent</dt>
+        <dd><img class="ic" src="icons/claude.svg" alt="" width="20" height="20">Claude (Anthropic)</dd>
+      </div>
+      <div>
+        <dt>The book</dt>
+        <dd><img class="ic" src="icons/supabase.svg" alt="" width="20" height="20">Supabase</dd>
+      </div>
+      <div>
+        <dt>Hosting</dt>
+        <dd><img class="ic ic--inv" src="icons/vercel.svg" alt="" width="20" height="20">Vercel</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__line">Close the stall. Ask the book.</p>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="#ask">Try the demo shop</a>
+      <a href="https://github.com/duongnq2798/owobook">GitHub</a>
+    </nav>
+    <p class="foot__legal">Names and amounts on this page are example data.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Hero: ask the example book. Answers come only from the example entries above.
+  const host = document.querySelector('[data-answer-host]');
+  const q = host.querySelector('[data-q]');
+  const chips = document.querySelectorAll('[data-ask]');
+  const questions = { today: 'How market be today?', owe: 'Who dey owe me?', week: 'This week?' };
+  const show = (key, text) => {
+    host.querySelectorAll('[data-a]').forEach((el) => { el.hidden = el.dataset.a !== key; });
+    q.textContent = text || questions[key];
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.ask === key)));
+  };
+  chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.ask)));
+  const form = document.querySelector('[data-ask-form]');
+  const input = form.querySelector('input');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = input.value.trim();
+    if (!t) { input.focus(); return; }
+    const s = t.toLowerCase();
+    const key = /owe|debt|owing|credit/.test(s) ? 'owe' : /week/.test(s) ? 'week' : /today|market|make|profit|sell|sale|rice|spend|spent/.test(s) ? 'today' : 'none';
+    show(key, t);
+    input.value = '';
+  });
+  document.querySelectorAll('[data-ask-focus]').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById('ask').scrollIntoView({ block: 'center' });
+    input.focus({ preventScroll: true });
+  }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+
+  // The day's page: tap a total, light the lines it was added from.
+  const totals = document.querySelectorAll('[data-trace]');
+  const rows = document.querySelectorAll('[data-book] tbody tr');
+  const out = document.querySelector('[data-trace-out]');
+  const sums = {
+    sale: '5 sale lines add up to ₦128,000.',
+    spent: '7 lines bought or spent add up to ₦74,500.',
+    owed: '2 credit lines add up to ₦37,000.'
+  };
+  totals.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    const k = on ? b.dataset.trace : '';
+    totals.forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
+    rows.forEach((r) => r.classList.toggle('is-lit', r.dataset.k === k));
+    out.textContent = on ? sums[k] : '14 entries.';
+  }));
+
+  // Sign-in link form: no endpoint in this concept, so it says so and never claims a send.
+  document.querySelectorAll('form[data-endpoint]').forEach((f) => {
+    const field = f.querySelector('input'), help = f.querySelector('[aria-live]');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = field.checkValidity();
+      field.toggleAttribute('aria-invalid', !ok);
+      if (!ok) { field.setAttribute('aria-describedby', help.id); help.textContent = 'That email looks incomplete. Write it as name@example.com.'; field.focus(); return; }
+      if (!f.dataset.endpoint) { help.textContent = 'Nothing was sent: sign-in is not connected on this page yet.'; return; }
+    });
+  });
+
+  // Rules: a vertical tab list.
+  document.querySelectorAll('[data-switch]').forEach((sw) => {
+    const tabs = [...sw.querySelectorAll('[role="tab"]')];
+    const select = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        select(n); n.focus();
+      });
+    });
+    select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OwoBook: an AI bookkeeper for Nigerian market traders</title>
+<meta name="description" content="Type or say what you sold in Pidgin or English; OwoBook writes the entry on a slip and saves it only when you confirm. Free beta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OwoBook: an AI bookkeeper for Nigerian market traders">
+<meta property="og:description" content="Say what happened at the stall. OwoBook writes the slip; your Confirm puts it in the book.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[OwoBook's domain, still to come]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: only what sits inside the visuals (OwoBook's own app screens, drawn as live HTML) and one --p-h per card group -->
+<style>
+  /* ---- OwoBook's app, drawn live: one family of tokens for every screen on the page */
+  .ob {
+    --ob-bg: #ffffff; --ob-ink: #111111; --ob-soft: #f3f4f6; --ob-line: rgba(17,17,17,.10); --ob-muted: #5f6368;
+    --ob-blue: var(--p-accent); --ob-ok: #12784a;
+    font-family: var(--font-text); color: var(--ob-ink); font-size: 13px; line-height: 1.4; letter-spacing: 0;
+    font-variant-numeric: tabular-nums; text-align: left;
+  }
+  .ob b { font-weight: 500; }
+  .ob .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ob-meta { font-size: 12px; color: var(--ob-muted); }
+
+  /* the phone: a 312px Android handset on the hero frame, cut by the frame's bottom */
+  .ob-phone { background: #16181c; border-radius: 44px; padding: 9px; box-shadow: 0 30px 60px -24px rgba(20,36,60,.45), 0 2px 6px rgba(20,36,60,.18); }
+  .ob-screen { position: relative; background: var(--ob-bg); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+  .ob-status { display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 0 22px; font-size: 12px; font-weight: 500; }
+  .ob-status svg { width: 38px; height: 12px; }
+  .ob-top { display: flex; align-items: center; gap: 10px; padding: 6px 16px 10px; border-bottom: 1px solid var(--ob-line); }
+  .ob-shop { width: 32px; height: 32px; border-radius: 10px; background: var(--ob-ink); color: #fff; display: grid; place-items: center; font-weight: 500; font-size: 12px; flex: none; }
+  .ob-top__name { font-weight: 500; font-size: 14px; line-height: 1.2; }
+  .ob-top .ob-meta { display: block; }
+  .ob-top__book { margin-left: auto; font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: var(--ob-soft); white-space: nowrap; }
+  .ob-chat { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 8px; background: #fafafa; min-height: 0; }
+  .ob-day { align-self: center; font-size: 12px; color: var(--ob-muted); background: #fff; border: 1px solid var(--ob-line); border-radius: 999px; padding: 2px 10px; }
+  .ob-me { align-self: flex-end; max-width: 86%; background: #e9eefb; border-radius: 16px 16px 4px 16px; padding: 10px 12px 8px; }
+  .ob-voice { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--ob-ink); }
+  .ob-voice__play { width: 22px; height: 22px; border-radius: 50%; background: var(--ob-ink); display: grid; place-items: center; flex: none; }
+  .ob-voice__play svg { width: 8px; height: 8px; fill: #fff; }
+  .ob-wave { display: flex; align-items: center; gap: 2px; height: 18px; flex: 1; }
+  .ob-wave i { display: block; width: 2px; border-radius: 1px; background: color-mix(in oklab, var(--ob-ink) 55%, transparent); }
+  .ob-me__time { display: block; text-align: right; font-size: 12px; color: var(--ob-muted); margin-top: 2px; }
+  .ob-from { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ob-muted); }
+  .ob-from i { width: 16px; height: 16px; border-radius: 5px; background: var(--ob-ink); display: inline-block; flex: none;
+               -webkit-mask: var(--ob-mark) center / 12px no-repeat; mask: var(--ob-mark) center / 12px no-repeat; }
+  .ob { --ob-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='6.5' cy='17.5' r='4.5'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5'/%3E%3C/svg%3E"); }
+  .ob-say { background: #fff; border: 1px solid var(--ob-line); border-radius: 4px 16px 16px 16px; padding: 8px 12px; align-self: flex-start; max-width: 90%; }
+
+  /* the apprentice's slip: what OwoBook proposes, waiting for the trader's yes */
+  .ob-slip { position: relative; background: #fff; border: 1px solid rgba(17,17,17,.14); border-radius: 14px; padding: 12px 12px 12px;
+             box-shadow: 0 6px 18px -10px rgba(17,17,17,.28); touch-action: pan-y; user-select: none; }
+  .ob-slip__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ob-slip__title { font-weight: 500; font-size: 13px; }
+  .ob-chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--ob-soft); color: var(--ob-ink); white-space: nowrap; }
+  .ob-chip--wait { background: #fff4df; color: #7a4a00; }
+  .ob-chip--ok { background: #e3f3ea; color: var(--ob-ok); }
+  .ob-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--ob-line); }
+  .ob-line:first-of-type { border-top: 0; }
+  .ob-line__k { font-size: 12px; color: var(--ob-muted); grid-column: 1; }
+  .ob-line__v { grid-column: 1; font-weight: 500; }
+  .ob-line .num { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 500; font-size: 14px; }
+  .ob-line--owe .num { color: var(--ob-blue); }
+  .ob-slip__actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 8px; }
+  .ob-btn { font: 500 14px/1 var(--font-text); height: 40px; border-radius: 999px; border: 1px solid transparent; background: #ececec; color: var(--ob-ink); cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color .15s var(--ease), transform .09s var(--ease); }
+  .ob-btn:hover { background: #e0e0e0; }
+  .ob-btn:active { transform: translateY(1px) scale(.985); }
+  .ob-btn--go { background: var(--ob-blue); color: #fff; border-color: transparent; }
+  .ob-btn--go:hover { background: color-mix(in oklab, var(--ob-blue) 86%, #000); }
+  .ob-btn svg { width: 14px; height: 14px; }
+  .ob-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--ob-muted); }
+  .ob-hint svg { width: 14px; height: 10px; }
+  .ob-filed { display: none; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--ob-line); border-radius: 14px; padding: 10px 12px; }
+  .ob-filed__tick { width: 26px; height: 26px; border-radius: 50%; background: #e3f3ea; color: var(--ob-ok); display: grid; place-items: center; flex: none; }
+  .ob-filed__tick svg { width: 14px; height: 14px; }
+  .ob-filed .ob-btn { height: 32px; padding: 0 12px; margin-left: auto; }
+  .ob-again { display: none; align-self: center; font: 500 12px/1 var(--font-text); color: var(--ob-blue); background: none; border: 0; padding: 8px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .ob-toast { position: absolute; left: 12px; right: 12px; bottom: 74px; background: var(--ob-ink); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px;
+              opacity: 0; transform: translateY(6px); transition: opacity .2s var(--ease), transform .2s var(--ease); pointer-events: none; z-index: 3; }
+  .ob-toast.is-on { opacity: 1; transform: none; }
+  .ob-demo.is-filed .ob-slip { display: none; }
+  .ob-demo.is-filed .ob-filed { display: flex; }
+  .ob-demo.is-filed .ob-again { display: block; }
+  .ob-slip.is-leaving { transition: transform .34s var(--m-ease-io, ease), opacity .34s var(--ease); }
+  .ob-input { display: flex; align-items: center; gap: 8px; padding: 10px 12px 48px; border-top: 1px solid var(--ob-line); background: #fff; }
+  .ob-input__plus, .ob-input__mic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .ob-input__plus { background: var(--ob-soft); }
+  .ob-input__mic { background: var(--ob-ink); color: #fff; }
+  .ob-input svg { width: 16px; height: 16px; }
+  .ob-input__field { flex: 1; height: 36px; border-radius: 999px; background: var(--ob-soft); display: flex; align-items: center; padding: 0 14px; color: var(--ob-muted); font-size: 13px; white-space: nowrap; overflow: hidden; }
+
+  /* the book beside the phone: where a confirmed slip lands */
+  .ob-book { background: #fff; border-radius: 16px; border: 1px solid rgba(17,17,17,.12); padding: 14px 14px 12px; box-shadow: 0 18px 40px -22px rgba(20,36,60,.45); }
+  .ob-book__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .ob-book__head b { font-size: 14px; }
+  .ob-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 0; border-top: 1px solid var(--ob-line); }
+  .ob-row span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ob-row .num { font-weight: 500; }
+  .ob-row--new { display: none; }
+  .is-filed-book .ob-row--new { display: grid; animation: ob-land .6s var(--m-ease-enter, ease) both; }
+  @keyframes ob-land { from { background: color-mix(in oklab, var(--ob-blue) 14%, #fff); } to { background: transparent; } }
+  .ob-book__foot { display: flex; justify-content: space-between; margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(17,17,17,.2); font-weight: 500; }
+
+  /* hero frame placements (collage: the phone 48px in, cut by the bottom; the book at the lower right) */
+  .hero__art > .ly-piece--main.ob-phone { left: var(--s-7); top: var(--s-8); width: 312px; height: calc(100% - var(--s-8) + var(--ly-cut)); }
+  .hero__art > .ob-book { position: absolute; left: 376px; right: 28px; bottom: var(--s-7); z-index: 2; }
+  @media (max-width: 1399px) { .hero__art > .ob-book { display: none; } .hero__art > .ly-piece--main.ob-phone { left: 50%; transform: translateX(-50%); } }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--main.ob-phone { top: var(--s-6); height: calc(100% - var(--s-6) + var(--ly-cut)); } }
+  /* a phone: the screen scrolled to the slip, its header and day line left out so the slip shows in the frame */
+  @media (max-width: 639px) {
+    .hero__art > .ly-piece--main.ob-phone { top: var(--s-4); width: 288px; height: calc(100% - var(--s-4) + var(--ly-cut)); padding: 7px; border-radius: 38px; }
+    .hero__art .ob-status, .hero__art .ob-day, .hero__art .ob-voice, .hero__art .ob-me__time, .hero__art .ob-say, .hero__art .ob-top, .hero__art .ob-me, .hero__art .ob-input { display: none; }
+    .hero__art .ob-screen { border-radius: 31px; }
+    .hero__art .ob-chat { padding-top: 10px; }
+  }
+
+  /* steps: one panel height for the group; each app piece rises from the panel's foot */
+  #how .panel { --p-h: 320px; }
+  @media (max-width: 639px) { #how .panel { --p-h: 280px; } }
+  .ob-card { background: #fff; border: 1px solid rgba(17,17,17,.12); border-radius: 14px; padding: 12px; box-shadow: 0 10px 28px -16px rgba(20,36,60,.4); }
+  .ob-card > * + * { margin-top: 8px; }
+  .ob-q { background: #fff; border: 1px solid var(--ob-line); border-radius: 4px 14px 14px 14px; padding: 8px 10px; max-width: 88%; }
+  .ob-a { margin-left: auto; background: #e9eefb; border-radius: 14px 14px 4px 14px; padding: 8px 10px; max-width: 80%; width: fit-content; }
+  .ob-mini { border: 1px solid rgba(17,17,17,.14); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; gap: 8px; }
+  .ob-rec { display: flex; align-items: center; gap: 10px; }
+  .ob-rec__dot { width: 34px; height: 34px; border-radius: 50%; background: var(--ob-ink); color: #fff; display: grid; place-items: center; flex: none; }
+  .ob-rec__dot svg { width: 15px; height: 15px; }
+  .ob-rec .ob-wave { height: 26px; }
+  [data-ly-steps] [data-step] { will-change: opacity; }
+
+  /* rules: each rule with what the app does, as one line from the app */
+  #rules .card { gap: var(--s-3); }
+  .ob-proof { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 10px 12px; border-radius: 12px; background: var(--p-surface);
+              font: 400 13px/1.35 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ob-proof b { font-weight: 500; }
+  .ob-proof img { width: 18px; height: 18px; flex: none; }
+  .ob-proof svg { width: 16px; height: 16px; flex: none; color: var(--ob-ok, #12784a); }
+
+  /* ask and remind: one panel height for the pair */
+  #ask .panel { --p-h: 330px; }
+  @media (max-width: 639px) { #ask .panel { --p-h: 400px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #ask .panel { --p-h: 460px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #how { --h: 2; } }
+  .ob-debt { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ob-line); }
+  .ob-debt .num { font-weight: 500; }
+  .ob-remind { font: 500 12px/1 var(--font-text); height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(17,17,17,.18); background: #fff; display: inline-flex; align-items: center; }
+  .ob-remind--on { background: var(--ob-blue); border-color: var(--ob-blue); color: #fff; }
+  .ob-src { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ob-muted); }
+  .ob-wa { background: #efeae2; border-radius: 14px; overflow: hidden; border: 1px solid rgba(17,17,17,.12); box-shadow: 0 10px 28px -16px rgba(20,36,60,.4); }
+  .ob-wa__bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--ob-line); }
+  .ob-wa__bar img { width: 22px; height: 22px; }
+  .ob-wa__avatar { width: 30px; height: 30px; border-radius: 50%; background: #d7dbe0; display: grid; place-items: center; font-size: 12px; font-weight: 500; }
+  .ob-wa__body { padding: 12px; }
+  .ob-wa__draft { background: #fff; border-radius: 4px 12px 12px 12px; padding: 10px 12px; max-width: 92%; }
+  .ob-wa__send { display: flex; align-items: center; gap: 8px; padding: 10px 12px 12px; }
+  .ob-wa__send span:first-child { flex: 1; height: 34px; border-radius: 999px; background: #fff; display: flex; align-items: center; padding: 0 12px; color: var(--ob-muted); }
+  .ob-wa__btn { width: 34px; height: 34px; border-radius: 50%; background: #1f8f4e; display: grid; place-items: center; color: #fff; flex: none; }
+  .ob-wa__btn svg { width: 15px; height: 15px; }
+
+  /* status: the facts as ruled rows beside the stack */
+  #status .rows a { color: inherit; }
+  .stack-list { display: grid; }
+  .stack-list > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px var(--s-4); padding-block: var(--s-4); border-bottom: 1px solid var(--line); align-items: center; }
+  .stack-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  #status .card > h3 { margin-bottom: var(--s-2); }
+  .stack-list .ic-tile { grid-row: 1 / span 2; }
+  .stack-list b { font-weight: 500; }
+
+
+  /* sign-in and stack mocks */
+  .ob-field { height: 40px; border-radius: 10px; border: 1px solid rgba(17,17,17,.18); display: flex; align-items: center; padding: 0 12px; color: var(--ob-muted); }
+  .ob-go { height: 40px; border-radius: 999px; background: var(--ob-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+  .faq-side { display: grid; align-content: start; gap: var(--s-6); }
+  .faq-side .section-head { margin-bottom: 0; }
+  .faq-card { padding: 0; background: none; border: 0; }
+  .faq-card > .panel { margin: 0; --p-h: 290px; border-radius: var(--r-lg); }
+  .ob-stack .stack-list > li { grid-template-columns: 40px minmax(0, 1fr); padding-block: 10px; gap: 0 12px; }
+  .ob-stack .stack-list > li:first-child { padding-top: 0; }
+  .ob-stack .stack-list span:not(.ic-tile) { color: var(--ob-muted); font-size: 13px; }
+  .ob-stack .stack-list b { font-size: 14px; }
+  .ob-stack .ic-tile { width: 40px; height: 40px; }
+  /* the tablet (640 to 1023): the steps and the rules take two screens; status and its card side by side */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #how, #rules { --h: 2; }
+    #status .grid > .rows, #status .grid > .card { grid-column: auto / span 6; }
+  }
+  .ob-chat { overflow: hidden; }
+  #numbers .mo-wh__text { font-size: clamp(36px, 2.4vw + 26px, 60px); max-width: 1040px; }
+  /* below 1024 the hero frame is shorter: the phone shows the line and the slip, its status bar and day line left out */
+  @media (max-width: 1023px) {
+    .hero__art .ob-status, .hero__art .ob-day, .hero__art .ob-voice, .hero__art .ob-me__time { display: none; }
+    .hero__art .ob-top { padding-top: 14px; }
+    .hero__art .ob-input { padding-bottom: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ob-slip.is-leaving, .ob-toast { transition: none; }
+    .is-filed-book .ob-row--new { animation: none; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software)
+     deal: hero collage, nav nav-cards re-dealt to nav-centre (no photographs), close close-type, footer footer-statement,
+     rhythm surface-pairs, buttons pill, mark dots, ground sky, effect grain-gradient (hero frame), card ground none
+     palette white-link-blue, type host, radius round
+     moments: iris-opens on #rules (the rules arrive on their own ground), word-highlight on #numbers (the numbers rule, word by word)
+     signature: swipe the apprentice's slip (or press Confirm) to file it in the book -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>OwoBook</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#how">Slips</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rules">Rules</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ask">Reminders</a></div>
+      <div class="nav__item"><a class="nav__link" href="#status">Status</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://owobook.example/demo">Try the demo shop</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">AI bookkeeper for Nigerian market traders</h1>
+        <p class="hero__lead">Type or talk what happened, in Pidgin or English. OwoBook writes the sale on a slip, and it goes in your book only when you confirm it.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://owobook.example/demo">Try the demo shop<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://owobook.example/login">Open my own book</a></div>
+        <p class="hero__proof">Free beta, built at Zura Hack in December 2026.</p>
+      </div>
+      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" data-fx-palette='{"bg":"#c6d3df","surface":"#e1e8ee","ink":"#25303a","muted":"#5d6873","accent":"#3f6a92"}' data-fx-params='{"calm":0.3,"calmX":0.3,"calmY":0.45,"tint":0.6,"contrast":0.55}'>
+        <div class="ly-piece ly-piece--main ob-phone ob ob-demo ui ui-phone" data-demo aria-label="OwoBook on a phone: the Example shop chat with a slip waiting for your Confirm">
+          <div class="ob-screen">
+            <div class="ob-status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 38 12"><path d="M1 11h2V8H1zM5 11h2V6H5zM9 11h2V4H9zM13 11h2V2h-2z" fill="currentColor"/><rect x="20" y="2" width="15" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="22" y="4" width="9" height="5" rx="1" fill="currentColor"/></svg></div>
+            <div class="ob-top">
+              <span class="ob-shop" aria-hidden="true">ES</span>
+              <span><span class="ob-top__name">Example shop</span><span class="ob-meta">Book of Thu 17 Dec</span></span>
+              <span class="ob-top__book">12 lines</span>
+            </div>
+            <div class="ob-chat">
+              <span class="ob-day">Today</span>
+              <div class="ob-me">
+                <div class="ob-voice" aria-hidden="true"><span class="ob-voice__play"><svg viewBox="0 0 8 8"><path d="M1 0l7 4-7 4z"/></svg></span><span class="ob-wave"><i style="height:6px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:11px"></i><i style="height:7px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:10px"></i><i style="height:6px"></i><i style="height:12px"></i><i style="height:15px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:5px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:6px"></i></span><span class="ob-meta">0:07</span></div>
+                I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday.
+                <span class="ob-me__time">10:24</span>
+              </div>
+              <div class="ob-from"><i aria-hidden="true"></i>OwoBook · check am before I write</div>
+              <div class="ob-slip" data-slip>
+                <div class="ob-slip__head"><span class="ob-slip__title">Slip for the book</span><span class="ob-chip ob-chip--wait">Not saved yet</span></div>
+                <div class="ob-line"><span class="ob-line__k">Sale</span><span class="ob-line__v">Rice × 3 bags</span><span class="num">₦45,000</span></div>
+                <div class="ob-line"><span class="ob-line__k">Paid now</span><span class="ob-line__v">Mama Ngozi</span><span class="num">₦20,000</span></div>
+                <div class="ob-line ob-line--owe"><span class="ob-line__k">Owes you · due Fri 18 Dec</span><span class="ob-line__v">Mama Ngozi</span><span class="num">₦25,000</span></div>
+                <div class="ob-slip__actions">
+                  <button class="ob-btn" type="button" data-fix>Fix</button>
+                  <button class="ob-btn ob-btn--go" type="button" data-confirm><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirm</button>
+                </div>
+                <div class="ob-hint" aria-hidden="true">or swipe the slip into the book <svg viewBox="0 0 14 10"><path d="M1 5h11M8.5 1.5 12 5 8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="ob-filed" role="status">
+                <span class="ob-filed__tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><b>In the book</b><span class="ob-meta" style="display:block">3 lines · 10:25</span></span>
+                <button class="ob-btn" type="button" data-confirm>Confirm</button>
+              </div>
+              <button class="ob-again" type="button" data-again>Show the slip again</button>
+            </div>
+            <div class="ob-toast" role="status" aria-live="polite" data-toast></div>
+            <div class="ob-input" aria-hidden="true">
+              <span class="ob-input__plus"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+              <span class="ob-input__field">Wetin happen for shop?</span>
+              <span class="ob-input__mic"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ob ob-book" data-book aria-label="The Example shop book for today">
+          <div class="ob-book__head"><b>Book · Thu 17 Dec</b><span class="ob-meta" data-book-count>12 lines</span></div>
+          <div class="ob-row ob-row--new"><span>Owed · Mama Ngozi</span><span class="num">₦25,000</span></div>
+          <div class="ob-row ob-row--new"><span>Sale · Rice × 3 bags</span><span class="num">₦45,000</span></div>
+          <div class="ob-row"><span>Sale · Garri × 2 paint</span><span class="num">₦6,400</span></div>
+          <div class="ob-row"><span>Expense · Transport</span><span class="num">₦1,500</span></div>
+          <div class="ob-book__foot"><span>Sales today</span><span class="num" data-book-total>₦6,400</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">From one line to the book in 3 steps</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Tell the book what you sold</h3>
+          <p>Type it or talk into the mic, in Pidgin, English or both in one line.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+              <div class="ob ob-card" aria-hidden="true">
+                <div class="ob-rec"><span class="ob-rec__dot"><svg viewBox="0 0 16 16"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8a5 5 0 0 0 10 0M8 13v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="ob-wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:21px"></i><i style="height:12px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:19px"></i><i style="height:10px"></i><i style="height:6px"></i></span><span class="ob-meta">0:05</span></div>
+                <div class="ob-a">I buy 2 bag sugar from Alhaji, 58k. I don pay am finish.</div>
+                <div class="ob-mini"><span><span class="ob-meta" style="display:block">Purchase</span>Sugar × 2 bags</span><b class="num">₦58,000</b></div>
+                <div class="ob-mini"><span><span class="ob-meta" style="display:block">Paid to</span>Alhaji</span><b class="num">₦58,000</b></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Answer the book’s one question</h3>
+          <p>No price, customer or item? It asks one short question and saves nothing.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+              <div class="ob ob-card" aria-hidden="true" data-ly-steps="800">
+                <div class="ob-a">Brother Tunde take 2 carton Indomie, e go pay later.</div>
+                <div class="ob-q" data-step><span class="ob-from" style="margin-bottom:4px"><i></i>OwoBook</span>How much for the 2 cartons?</div>
+                <div class="ob-a" data-step>14k</div>
+                <div class="ob-mini" data-step><span><span class="ob-meta" style="display:block">Owes you</span>Brother Tunde</span><b class="num">₦14,000</b></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Confirm the slip into the book</h3>
+          <p>Only your Confirm writes the slip. The day’s totals change at once.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+              <div class="ob ob-card" aria-hidden="true">
+                <div class="ob-book__head"><b>Book · Thu 17 Dec</b><span class="ob-chip ob-chip--ok">Saved</span></div>
+                <div class="ob-row"><span>Sale · Rice × 3 bags</span><span class="num">₦45,000</span></div>
+                <div class="ob-row"><span>Owed · Mama Ngozi</span><span class="num">₦25,000</span></div>
+                <div class="ob-row"><span>Purchase · Sugar × 2</span><span class="num">₦58,000</span></div>
+                <div class="ob-book__foot"><span>Sales today</span><span class="num">₦51,400</span></div>
+                <div class="ob-row" style="border-top:0"><span>Owed to you</span><span class="num">₦39,000</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="numbers" data-moment="word-highlight" aria-label="Where the numbers come from">
+    <div class="wrap">
+      <p class="t-label">Where the numbers come from</p>
+      <p class="mo-wh__text">Claude only words the answer. Every total, profit and debt is counted by the server from the lines you confirmed, so <strong>no figure</strong> in OwoBook comes from a guess.</p>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="rules" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rules-h">Six rules the book keeps</h2>
+      </div>
+      <div class="grid">
+        <article class="card span-4 m-nolift">
+          <h3>Writes only on your Confirm</h3>
+          <p>The agent proposes. The server writes the slip when you tap.</p>
+          <p class="ob-proof"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap twice, <b>written once</b></span></p>
+        </article>
+        <article class="card span-4 m-nolift">
+          <h3>Counts figures from the book</h3>
+          <p>Totals, profit and debts come from saved lines, never from the AI.</p>
+          <p class="ob-proof"><span>Profit = <b>sales − costs</b></span></p>
+        </article>
+        <article class="card span-4 m-nolift">
+          <h3>Asks when a line is unclear</h3>
+          <p>A missing price, customer or item gets one question, no guess.</p>
+          <p class="ob-proof"><span>“How much?” · <b>0 lines saved</b></span></p>
+        </article>
+        <article class="card span-4 m-nolift">
+          <h3>Counts money in kobo</h3>
+          <p>Whole numbers from the first sale, so totals never drift.</p>
+          <p class="ob-proof"><span>₦45,000 = <b>4,500,000 kobo</b></span></p>
+        </article>
+        <article class="card span-4 m-nolift">
+          <h3>Sends reminders from your phone</h3>
+          <p>OwoBook never messages customers. It opens WhatsApp; you press send.</p>
+          <p class="ob-proof"><img src="assets/icons/whatsapp.svg" alt="" width="18" height="18"><span>Opens WhatsApp · <b>you send</b></span></p>
+        </article>
+        <article class="card span-4 m-nolift">
+          <h3>Keeps the demo shop private</h3>
+          <p>Each visitor gets their own copy of the example shop.</p>
+          <p class="ob-proof"><span>Your copy · <b>deleted after 24 h</b></span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ask" style="--hm: 2" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ask-h">Ask the book, then remind who owes</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>OwoBook answers from your book</h3>
+          <p>Ask “How much I make today?” or “Who dey owe me pass?” in your own words.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:24px">
+              <div class="ob ob-card" aria-hidden="true" style="background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:14px;padding:12px;box-shadow:0 10px 28px -16px rgba(20,36,60,.4)">
+                <div class="ob-a">Who dey owe me pass?</div>
+                <div class="ob-q" style="max-width:100%;margin-top:8px"><span class="ob-from" style="margin-bottom:4px"><i></i>OwoBook</span>Na Mama Ngozi owe pass. Two people owe you <b class="num">₦39,000</b> in all.
+                  <div class="ob-debt"><span>Mama Ngozi<span class="ob-meta" style="display:block">Rice · due Fri 18 Dec</span></span><b class="num">₦25,000</b><span class="ob-remind ob-remind--on">Remind</span></div>
+                  <div class="ob-debt"><span>Brother Tunde<span class="ob-meta" style="display:block">Indomie · no date</span></span><b class="num">₦14,000</b><span class="ob-remind">Remind</span></div>
+                  <span class="ob-src">From 2 lines in your book</span>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Drafts a reminder from the book</h3>
+          <p>Tap Remind and WhatsApp opens with a polite Pidgin message. You read it, then send.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:40px;--ay-sm:24px">
+              <div class="ob ob-wa" aria-hidden="true">
+                <div class="ob-wa__bar"><span class="ob-wa__avatar">MN</span><span><b>Mama Ngozi</b><span class="ob-meta" style="display:block">Opened from OwoBook</span></span><img src="assets/icons/whatsapp.svg" alt="" width="22" height="22" style="margin-left:auto"></div>
+                <div class="ob-wa__body">
+                  <div class="ob-wa__draft">Good morning Mama Ngozi, I hope say all dey well. Small reminder: the balance for the 3 bag rice na <b class="num">₦25,000</b>, and we talk say Friday. Thank you ma.</div>
+                </div>
+                <div class="ob-wa__send"><span>Message</span><span class="ob-wa__btn"><svg viewBox="0 0 16 16"><path d="M2 8l12-6-4 13-2.5-5z" fill="currentColor"/></svg></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="status" style="--hm: 2" aria-labelledby="status-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="status-h">Beta, free and open source</h2>
+        <p>Beta. Free. Your book stays yours; demo shops are wiped after 24 h.</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Status</span><span class="rows__value">Beta</span><p>Since December 2026</p></li>
+          <li><span class="rows__name">Price</span><span class="rows__value">Free</span></li>
+          <li><span class="rows__name">Built at</span><span class="rows__value"><a class="link" href="https://www.zura.com.ng/hackathon/beta-edition">Zura Hack</a></span><p>Beta Edition, AI and agents track, online, 7 to 20 December 2026</p></li>
+          <li><span class="rows__name">Source</span><span class="rows__value"><a class="link" href="https://github.com/duongnq2798/owobook">GitHub</a></span><p>Public repository, MIT licence</p></li>
+          <li><span class="rows__name">Phone</span><span class="rows__value">Android</span><p>Installs from the browser as an app, no store needed</p></li>
+        </ul>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="What OwoBook is built with: Claude by Anthropic, Supabase, Vercel and GitHub">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:56px;--ay-sm:24px">
+            <div class="ob ob-card ob-stack" aria-hidden="true">
+              <div class="ob-book__head"><b>Built with</b><span class="ob-chip">Open source · MIT</span></div>
+              <ul class="stack-list">
+                <li><span class="ic-tile"><img class="ic ic-28" data-icon="claude" src="assets/icons/claude.svg" alt="" width="28" height="28"></span><b>Claude by Anthropic</b><span>Reads your line, writes the slip</span></li>
+                <li><span class="ic-tile"><img class="ic ic-28" data-icon="supabase" src="assets/icons/supabase.svg" alt="" width="27" height="28"></span><b>Supabase</b><span>Keeps the book, signs you in</span></li>
+                <li><span class="ic-tile"><img class="ic ic-28 ic-ink" data-icon="vercel" src="assets/icons/vercel.svg" alt="" width="28" height="25"></span><b>Vercel</b><span>Serves the app to your phone</span></li>
+                <li><span class="ic-tile"><img class="ic ic-28 ic-ink" data-icon="github" src="assets/icons/github.svg" alt="" width="28" height="27"></span><b>GitHub</b><span>Holds the code, open to read</span></li>
+              </ul>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 faq-side">
+          <div class="section-head">
+            <h2 id="faq-h">Questions traders ask</h2>
+            <p>Opening your own book takes an email address and one link.</p>
+          </div>
+          <div class="card card--open m-nolift faq-card">
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:32px;--ay-sm:16px">
+                <div class="ob ob-card ob-sign" aria-hidden="true">
+                  <div class="ob-book__head"><b>Open my own book</b><span class="ob-chip ob-chip--wait">Beta</span></div>
+                  <span class="ob-meta" style="display:block">Email</span>
+                  <div class="ob-field">Your email address</div>
+                  <div class="ob-go">Send me a sign-in link</div>
+                  <span class="ob-meta" style="display:block">Beta. Free. Your book stays yours.</span>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Can I talk to the book in Pidgin?</h3><p>Yes. Type or talk in Pidgin, English or both in one line, the way you talk at the stall.</p></div>
+          <div class="faq__item"><h3>Can I fix a slip before it enters the book?</h3><p>Yes. Use Fix on the slip to change the line, or say it again. A slip is saved only when you confirm it.</p></div>
+          <div class="faq__item"><h3>Can I keep the book on my phone?</h3><p>Yes. On Android, open OwoBook in Chrome and add it to your home screen. It opens like an app.</p></div>
+          <div class="faq__item"><h3>How do traders open their own book?</h3><p>Type your email and open the sign-in link we send you. There is no password to remember.</p></div>
+          <div class="faq__item"><h3>What is the price?</h3><p>Nothing. OwoBook is free while it is in beta.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Log your first sale by talking</h2>
+        <p>Open your own copy of the example shop. It is free, and it works in your phone’s browser.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://owobook.example/demo">Try the demo shop<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>OwoBook</a>
+          <p class="footer__lede">The shop book you talk to.</p>
+        </div>
+        <div class="span-2 start-5 footer__col"><h3>Product</h3><ul><li><a href="#how">Slips</a></li><li><a href="#rules">Rules</a></li><li><a href="#ask">Reminders</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="#status">Status</a></li><li><a href="#faq">Questions</a></li><li><a href="https://github.com/duongnq2798/owobook">Source code</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Event</h3><ul><li><a href="https://www.zura.com.ng/hackathon/beta-edition">Zura Hack</a></li><li><a href="https://www.zura.com.ng/hackathon/beta-edition">AI and agents</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Stack</h3><ul><li><a href="https://www.anthropic.com/claude">Claude</a></li><li><a href="https://supabase.com">Supabase</a></li><li><a href="https://vercel.com">Vercel</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 OwoBook · MIT licence</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://owobook.example/demo">Try the demo shop</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+/* the signature: file the apprentice's slip. Drag it right past a third of its width, or press Confirm,
+   and it slides off into the book; a second Confirm only says it is already there (written once). */
+(() => {
+  const demo = document.querySelector('[data-demo]'); if (!demo) return;
+  const slip = demo.querySelector('[data-slip]'), toast = demo.querySelector('[data-toast]');
+  const book = document.querySelector('[data-book]');
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let filed = false, timer;
+  const say = t => { toast.textContent = t; toast.classList.add('is-on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('is-on'), 2200); };
+  const land = () => {
+    demo.classList.add('is-filed'); slip.style.transform = ''; slip.style.opacity = ''; slip.classList.remove('is-leaving');
+    if (book) { book.classList.add('is-filed-book'); book.querySelector('[data-book-count]').textContent = '15 lines'; book.querySelector('[data-book-total]').textContent = '₦51,400'; }
+    demo.querySelector('.ob-top__book').textContent = '15 lines';
+    say('Written in the book: 3 lines.');
+  };
+  const file = () => {
+    if (filed) { say('Already in the book. Written once.'); return; }
+    filed = true;
+    if (still()) return land();
+    slip.classList.add('is-leaving');
+    slip.style.transform = 'translateX(115%)'; slip.style.opacity = '0';
+    setTimeout(land, 340);
+  };
+  demo.addEventListener('click', e => {
+    if (e.target.closest('[data-confirm]')) file();
+    else if (e.target.closest('[data-fix]')) say('Fix opens the slip so you can change any line.');
+    else if (e.target.closest('[data-again]')) {
+      filed = false; demo.classList.remove('is-filed'); book && book.classList.remove('is-filed-book');
+      if (book) { book.querySelector('[data-book-count]').textContent = '12 lines'; book.querySelector('[data-book-total]').textContent = '₦6,400'; }
+      demo.querySelector('.ob-top__book').textContent = '12 lines';
+      demo.querySelector('[data-slip] [data-confirm]').focus();
+    }
+  });
+  let x0 = null, w = 1, dx = 0;
+  slip.addEventListener('pointerdown', e => { if (e.target.closest('button') || filed) return; x0 = e.clientX; w = slip.offsetWidth; dx = 0; slip.setPointerCapture(e.pointerId); });
+  slip.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, e.clientX - x0); slip.style.transform = `translateX(${dx}px)`; slip.style.opacity = String(1 - Math.min(.6, dx / w)); });
+  const up = () => {
+    if (x0 === null) return; x0 = null;
+    if (dx > w / 3) file();
+    else { slip.classList.add('is-leaving'); slip.style.transform = ''; slip.style.opacity = ''; setTimeout(() => slip.classList.remove('is-leaving'), 340); }
+  };
+  slip.addEventListener('pointerup', up); slip.addEventListener('pointercancel', up);
+})();
+</script>
+</body>
+</html>
