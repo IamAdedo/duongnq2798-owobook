@@ -22,6 +22,16 @@ describe("normalizeName", () => {
 });
 
 describe("debtors", () => {
+  it("a debt paid off does not lend its old due date to a new one", () => {
+    const list = debtors([
+      e({ type: "credit_given", customerId: "c2", amountKobo: 1_200_000, dueDate: "2026-12-15", createdAt: "2026-12-12T10:00:00Z" }),
+      e({ type: "payment_received", customerId: "c2", amountKobo: 1_200_000, createdAt: "2026-12-16T10:00:00Z" }),
+      e({ type: "credit_given", customerId: "c2", amountKobo: 500_000, dueDate: "2026-12-25", createdAt: "2026-12-17T10:00:00Z" }),
+    ], customers, "2026-12-18");
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ owedKobo: 500_000, earliestDue: "2026-12-25", overdueDays: 0 });
+  });
+
   it("sums credit minus payments per customer", () => {
     const list = debtors([
       e({ type: "credit_given", customerId: "c1", amountKobo: 2_500_000, dueDate: "2026-12-19" }),

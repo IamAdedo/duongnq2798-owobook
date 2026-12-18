@@ -5,14 +5,18 @@ const DAY = 86_400_000;
 export function debtors(entries: Entry[], customers: Customer[], todayKey: string): Debtor[] {
   const byId = new Map(customers.map((c) => [c.id, c]));
   const acc = new Map<string, { owed: number; due: string | null }>();
-  for (const x of entries) {
+  // Walk in time order: once a customer's balance is cleared, old due dates no longer apply.
+  const ordered = [...entries].sort((p, q) => p.createdAt.localeCompare(q.createdAt));
+  for (const x of ordered) {
     if (!x.customerId) continue;
     const a = acc.get(x.customerId) ?? { owed: 0, due: null };
     if (x.type === "credit_given") {
+      if (a.owed <= 0) a.due = null;
       a.owed += x.amountKobo;
       if (x.dueDate && (!a.due || x.dueDate < a.due)) a.due = x.dueDate;
     } else if (x.type === "payment_received") {
       a.owed -= x.amountKobo;
+      if (a.owed <= 0) a.due = null;
     }
     acc.set(x.customerId, a);
   }

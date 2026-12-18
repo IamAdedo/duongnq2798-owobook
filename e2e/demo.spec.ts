@@ -1,6 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+// Each test is its own visitor: the demo route allows 5 new shops per IP per hour.
+test.beforeEach(async ({ page }, info) => {
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `198.51.100.${info.workerIndex * 20 + info.repeatEachIndex + (info.title.length % 200)}` });
+});
+
 const LINE = "I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday";
 
 async function openDemo(page: Page) {

@@ -15,7 +15,7 @@ async function model(): Promise<ModelClient> {
   if (process.env.OWOBOOK_FAKE_MODEL === "1") {
     client = (await import("@/lib/agent/fake")).fakeClient;
   } else {
-    const anthropic = new Anthropic({ timeout: 20_000, maxRetries: 1 });
+    const anthropic = new Anthropic({ timeout: 20_000, maxRetries: 0 });
     client = { create: (p) => anthropic.messages.create(p) };
   }
   return client;
@@ -29,9 +29,9 @@ export async function POST(req: Request) {
   const body = Body.safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "bad_request" }, { status: 400 });
   const repo = getRepo();
-  if (shop.isDemo && (await repo.bumpMessageCount(shop.shopId)) > DEMO_MESSAGE_LIMIT) {
-    return NextResponse.json({ error: "limit" }, { status: 429 });
-  }
+  const count = await repo.bumpMessageCount(shop.shopId);
+  if (count === null) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (shop.isDemo && count > DEMO_MESSAGE_LIMIT) return NextResponse.json({ error: "limit" }, { status: 429 });
   try {
     const result = await runAgent({ repo, shopId: shop.shopId, text: body.data.text, now: new Date(), client: await model() });
     return NextResponse.json(result);

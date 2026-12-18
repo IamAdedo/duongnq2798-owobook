@@ -9,6 +9,7 @@ export function createMemoryRepo(now: () => Date = () => new Date()): AppRepo {
   const proposals = new Map<string, Proposal>();
   const messages = new Map<string, ChatMessage[]>();
   const counts = new Map<string, number>();
+  const shops = new Set<string>();
   const ownerShops = new Map<string, string>();
   const iso = () => now().toISOString();
 
@@ -59,6 +60,7 @@ export function createMemoryRepo(now: () => Date = () => new Date()): AppRepo {
     },
     async listMessages(shopId, limit) { return (messages.get(shopId) ?? []).slice(-limit); },
     async bumpMessageCount(shopId) {
+      if (!shops.has(shopId)) return null;
       const n = (counts.get(shopId) ?? 0) + 1;
       counts.set(shopId, n);
       return n;
@@ -68,6 +70,7 @@ export function createMemoryRepo(now: () => Date = () => new Date()): AppRepo {
     },
     async createShop(o) {
       const id = randomUUID();
+      shops.add(id);
       if (o.ownerId) ownerShops.set(o.ownerId, id);
       return id;
     },

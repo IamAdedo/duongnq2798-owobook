@@ -18,7 +18,8 @@ export interface LedgerRepo {
   confirmProposal(shopId: string, proposalId: string): Promise<Entry[]>;
   appendMessage(shopId: string, m: Omit<ChatMessage, "createdAt">): Promise<void>;
   listMessages(shopId: string, limit: number): Promise<ChatMessage[]>;
-  bumpMessageCount(shopId: string): Promise<number>;
+  /** Adds one to the shop's message count and returns it; null when the shop no longer exists. */
+  bumpMessageCount(shopId: string): Promise<number | null>;
 }
 
 /** Repo that can also hold seed data and manage shops (both implementations). */

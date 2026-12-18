@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { DEMO_COOKIE } from "@/lib/session";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -16,5 +17,8 @@ export async function GET(req: Request) {
     const { error } = await sb.auth.exchangeCodeForSession(code);
     if (error) return NextResponse.redirect(new URL("/signin?error=link", url.origin));
   }
-  return NextResponse.redirect(new URL("/app", url.origin));
+  const res = NextResponse.redirect(new URL("/app", url.origin));
+  // A demo cookie would otherwise keep showing the Example shop instead of the trader's own book.
+  res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0 });
+  return res;
 }

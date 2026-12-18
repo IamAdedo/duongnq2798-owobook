@@ -12,6 +12,8 @@ const { POST: startDemo } = await import("@/app/api/demo/route");
 const { GET: getDebtors } = await import("@/app/api/debtors/route");
 const { GET: getSummary } = await import("@/app/api/summary/route");
 const { getRepo } = await import("@/lib/repo");
+const { GET: authCallback } = await import("@/app/auth/callback/route");
+const { POST: chat } = await import("@/app/api/chat/route");
 const { demoCookie, verifyDemoCookie } = await import("@/lib/session");
 
 const SHOP_A = "11111111-1111-4111-8111-111111111111";
@@ -51,7 +53,7 @@ describe("POST /api/entries/confirm", () => {
 
 describe("POST /api/demo", () => {
   it("creates a seeded shop and sets a signed cookie", async () => {
-    const res = await startDemo();
+    const res = await startDemo(new Request("http://x/api/demo", { method: "POST" }));
     const { shopId } = await res.json();
     expect(verifyDemoCookie(res.headers.get("set-cookie")!.match(/owo_demo=([^;]+)/)![1])).toBe(shopId);
     cookieValue = demoCookie(shopId);
@@ -62,12 +64,36 @@ describe("POST /api/demo", () => {
 
 describe("GET /api/summary", () => {
   it("returns the lines each total is added from", async () => {
-    const { shopId } = await (await startDemo()).json();
+    const { shopId } = await (await startDemo(new Request("http://x/api/demo", { method: "POST" }))).json();
     cookieValue = demoCookie(shopId);
     const body = await (await getSummary(new Request("http://x/api/summary?period=this_week"))).json();
     const sum = (kinds: string[]) => body.lines.filter((l: { type: string }) => kinds.includes(l.type)).reduce((a: number, l: { amountKobo: number }) => a + l.amountKobo, 0);
     expect(sum(["sale"])).toBe(body.summary.salesKobo);
     expect(sum(["purchase", "expense"])).toBe(body.summary.purchasesKobo + body.summary.expensesKobo);
     expect(body.lines[0]).toHaveProperty("customerName");
+  });
+});
+
+describe("sign-in after the demo", () => {
+  it("the auth callback clears the demo cookie so the real book shows", async () => {
+    const res = await authCallback(new Request("http://x/auth/callback"));
+    const set = res.headers.get("set-cookie") ?? "";
+    expect(set).toMatch(/owo_demo=;/);
+    expect(set).toMatch(/Max-Age=0|Expires=Thu, 01 Jan 1970/i);
+  });
+});
+
+describe("demo abuse limits", () => {
+  it("one IP can open at most 5 demo shops an hour", async () => {
+    const req = () => new Request("http://x/api/demo", { method: "POST", headers: { "x-forwarded-for": "203.0.113.9" } });
+    const codes: number[] = [];
+    for (let i = 0; i < 6; i++) codes.push((await startDemo(req())).status);
+    expect(codes.slice(0, 5)).toEqual([200, 200, 200, 200, 200]);
+    expect(codes[5]).toBe(429);
+  });
+  it("a chat for a demo shop that no longer exists answers 401, not 500", async () => {
+    cookieValue = demoCookie("33333333-3333-4333-8333-333333333333");
+    const res = await chat(new Request("http://x/api/chat", { method: "POST", headers: { "x-forwarded-for": "203.0.113.10" }, body: JSON.stringify({ text: "hello" }) }));
+    expect(res.status).toBe(401);
   });
 });

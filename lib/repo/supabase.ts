@@ -73,10 +73,10 @@ export function createSupabaseRepo(): AppRepo {
       return rows.reverse().map((r) => ({ role: r.role, content: r.content, createdAt: r.created_at }));
     },
     async bumpMessageCount(shopId) {
-      const r = must<{ message_count: number }>(await db.from("shops").select("message_count").eq("id", shopId).single());
-      const n = r.message_count + 1;
-      must(await db.from("shops").update({ message_count: n }).eq("id", shopId));
-      return n;
+      // One atomic UPDATE … RETURNING, so parallel requests cannot slip past the demo cap.
+      const { data, error } = await db.rpc("bump_message_count", { p_shop: shopId });
+      if (error) throw error;
+      return (data as number | null) ?? null;
     },
     async insertEntries(shopId, list: NewEntry[], createdAt) {
       must(await db.from("entries").insert(list.map((x) => ({
