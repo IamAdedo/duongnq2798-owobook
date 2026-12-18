@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OwoBook: a credit book for Nigerian market traders</title>
+<meta name="description" content="Write credit sales in Pidgin or English, see who owes you and send polite WhatsApp reminders from your own phone. Free beta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OwoBook: a credit book for Nigerian market traders">
+<meta property="og:description" content="See who owes you, mark who paid back and send polite Pidgin reminders from your own phone.">
+<meta property="og:image" content="/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0a08">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : the domain is still to come -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/assets/system.css">
+<link rel="stylesheet" href="/site/assets/ui/cards.css">
+<link rel="stylesheet" href="/site/assets/motion/motion.css">
+<link rel="stylesheet" href="/site/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/site/assets/layout/layout.css">
+<link rel="stylesheet" href="/site/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0c0a08; --p-surface: #181512; --p-ink: #ffffff; --p-muted: #8f8a84;
+  --p-accent: #c9a45a; --p-accent-ink: #0c0a08; --p-action: #c9a45a; --p-action-ink: #0c0a08;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ebebeb; --p-inv-ink: #0c0a08; --p-inv-muted: #5c5b59;
+  --p-inv-accent: #0c0a08; --p-inv-accent-ink: #ffffff; --p-inv-action: #0c0a08; --p-inv-action-ink: #ffffff;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/site/assets/ui/base.css">
+<link rel="stylesheet" href="/site/assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/site/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/site/assets/moments/moments.js">
+<link rel="modulepreload" href="/site/assets/moments/lib.js">
+<link rel="modulepreload" href="/site/assets/moments/line-carries-colour/moment.js">
+<link rel="modulepreload" href="/site/assets/moments/liquid-type/moment.js">
+<!-- page CSS: only what sits inside a visual (the app's own screens, drawn as live HTML) -->
+<style>
+/* ---------- the app: OwoBook's own light screens, read in daylight at the stall ---------- */
+.ph {
+  --a-bg: #ffffff; --a-soft: #f6f2ea; --a-ink: #17130e; --a-muted: #675f55; --a-line: rgb(23 19 14 / .1);
+  --a-gold: #7d5a17; --a-gold-soft: #f3e7cc; --a-late: #b02a1e; --a-late-soft: #fbe9e6; --a-ok: #17703f; --a-ok-soft: #e3f3e8;
+  --a-wa: #0f7d43;
+  --k: 1;
+  zoom: var(--k);
+  width: 360px; height: 740px; padding: 10px; border-radius: 48px;
+  background: #24201b; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09), 0 1px 2px rgb(0 0 0 / .2), 0 30px 60px -30px rgb(0 0 0 / .55);
+  font-family: var(--font-text); color: var(--a-ink); text-align: left; letter-spacing: 0;
+}
+.ph__screen { position: relative; height: 100%; overflow: hidden; border-radius: 38px; background: var(--a-bg); display: flex; flex-direction: column; }
+.ph__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font: 500 13px/1 var(--font-text); }
+.ph__status i { display: inline-block; width: 64px; height: 10px; background: linear-gradient(90deg, var(--a-ink) 0 14px, transparent 14px 20px, var(--a-ink) 20px 34px, transparent 34px 40px, var(--a-ink) 40px 64px) ; border-radius: 3px; opacity: .85; }
+.ph__top { padding: 10px 20px 12px; display: grid; gap: 4px; }
+.ph__shop { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--a-muted); }
+.ph__shop::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--a-gold); }
+.ph__title { font: 500 23px/1.1 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+.ph__sum { margin: 0 14px; padding: 14px 16px; border-radius: 20px; background: var(--a-soft); display: grid; gap: 6px; }
+.ph__label { font-size: 12.5px; color: var(--a-muted); }
+.ph__total { font: 500 36px/1.05 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ph__total .n, .debt__amt .n { font-family: var(--font-text); font-weight: 500; margin-right: 1px; }
+.ph__bar { display: flex; gap: 3px; height: 6px; margin-top: 4px; }
+.ph__bar i { display: block; height: 100%; border-radius: 3px; background: color-mix(in oklab, var(--a-ink) 22%, transparent); transition: flex-grow .45s var(--m-ease-enter, ease); }
+.ph__bar i.is-late { background: repeating-linear-gradient(135deg, var(--a-late) 0 3px, color-mix(in oklab, var(--a-late) 55%, #fff) 3px 5px); }
+.ph__meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--a-muted); }
+.ph__meta b { font-weight: 500; color: var(--a-late); display: inline-flex; align-items: center; gap: 4px; }
+.ph__meta svg { width: 13px; height: 13px; flex: none; }
+.ph__back { display: flex; justify-content: space-between; padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--a-line); font-size: 12.5px; color: var(--a-muted); }
+.ph__back b { font: 500 13.5px/1 var(--font-text); color: var(--a-ok); font-variant-numeric: tabular-nums; }
+.ph__hint { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 6px; font-size: 12px; color: var(--a-muted); }
+.ph__hint span:last-child { display: inline-flex; align-items: center; gap: 4px; color: var(--a-gold); font-weight: 500; }
+.ph__list { list-style: none; margin: 0; padding: 0 8px; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.debt { position: relative; border-bottom: 1px solid var(--a-line); }
+.debt__under { position: absolute; inset: 0 0 auto 0; height: 62px; border-radius: 14px; display: flex; align-items: center; gap: 8px; padding-left: 16px;
+  background: var(--a-ok-soft); color: var(--a-ok); font-weight: 500; font-size: 13.5px; opacity: 0; }
+.debt.is-dragging .debt__under, .debt.is-settling .debt__under { opacity: 1; }
+.debt__card { position: relative; display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; height: 62px; padding: 0 8px;
+  background: var(--a-bg); border-radius: 14px; touch-action: pan-y; cursor: grab; outline: none; transition: transform .22s var(--m-ease-enter, ease); }
+.debt.is-dragging .debt__card { transition: none; cursor: grabbing; }
+.debt__card:focus-visible { box-shadow: inset 0 0 0 2px var(--a-gold); }
+.av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 500; color: var(--a-ink); background: var(--c, #eee); }
+.debt__who { min-width: 0; display: grid; gap: 3px; }
+.debt__who b { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.debt__who small { font-size: 12.5px; color: var(--a-muted); white-space: nowrap; }
+.st { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.st svg { width: 13px; height: 13px; flex: none; }
+.st--due { color: var(--a-muted); }
+.st--late { color: var(--a-late); }
+.st--paid { color: var(--a-ok); }
+.debt__end { display: grid; justify-items: end; gap: 5px; }
+.debt__amt { font: 500 15px/1 var(--font-text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.debt.is-paid .debt__amt { color: var(--a-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.debt__btn { position: relative; font: 500 12.5px/1 var(--font-text); color: var(--a-ink); background: var(--a-bg); border: 1px solid color-mix(in oklab, var(--a-ink) 18%, transparent);
+  border-radius: 999px; height: 26px; padding: 0 11px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.debt__btn::before { content: ""; position: absolute; inset: -9px -4px; }
+.debt__btn:hover { background: var(--a-soft); border-color: color-mix(in oklab, var(--a-ink) 32%, transparent); }
+.debt__btn:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 2px; }
+.debt__btn[aria-expanded="true"] { background: var(--a-ink); color: #fff; border-color: var(--a-ink); }
+.debt__draft { display: none; margin: 0 8px 12px 54px; padding: 12px 12px 10px; border-radius: 14px 14px 14px 4px; background: var(--a-soft); }
+.debt.is-open .debt__draft { display: block; }
+.debt__draft p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--a-ink); }
+.debt__draft small { display: block; margin-top: 6px; font-size: 11.5px; color: var(--a-muted); }
+.draft__acts { display: flex; gap: 8px; margin-top: 10px; }
+.draft__acts span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; }
+.draft__acts .ghost { border: 1px solid color-mix(in oklab, var(--a-ink) 18%, transparent); }
+.draft__acts .wa { flex: 1; background: var(--a-wa); color: #fff; }
+.draft__acts .wa img { width: 15px; height: 15px; background: #fff; border-radius: 50%; padding: 1px; }
+.ph__tabs { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 12px 18px; border-top: 1px solid var(--a-line); background: var(--a-bg); font-size: 11.5px; color: var(--a-muted); text-align: center; position: relative; z-index: 2; }
+.ph__tabs span { display: grid; justify-items: center; gap: 3px; }
+.ph__tabs svg { width: 18px; height: 18px; }
+.ph__tabs .on { color: var(--a-ink); font-weight: 500; }
+.ph__glyph { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the chat in the book: the trader's line, then the slip */
+.chat { flex: 1; padding: 6px 14px 12px; display: grid; align-content: start; gap: 12px; background: var(--a-bg); }
+.chat__day { justify-self: center; font-size: 11.5px; color: var(--a-muted); }
+.chat__me { justify-self: end; max-width: 84%; padding: 10px 12px; border-radius: 18px 18px 4px 18px; background: var(--a-ink); color: #fff; font-size: 13.5px; line-height: 1.45; }
+.chat__me small { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11.5px; color: rgb(255 255 255 / .7); }
+.chat__me small i { display: inline-block; width: 70px; height: 12px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .75) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(#000, #000); border-radius: 2px; }
+.slip { border: 1px solid var(--a-line); border-radius: 18px; padding: 12px 14px; display: grid; gap: 8px; background: var(--a-bg); box-shadow: 0 10px 24px -18px rgb(0 0 0 / .4); }
+.slip__head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--a-muted); }
+.slip__head b { color: var(--a-ink); font-weight: 500; font-size: 13.5px; }
+.slip__row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-top: 8px; border-top: 1px dashed color-mix(in oklab, var(--a-ink) 18%, transparent); font-size: 13px; }
+.slip__row span:first-child { font-weight: 500; }
+.slip__row em { font: normal 500 14px/1.2 var(--font-text); font-variant-numeric: tabular-nums; }
+.slip__row small { grid-column: 1 / -1; font-size: 12px; color: var(--a-muted); }
+.slip__row--owe em { color: var(--a-gold); }
+.slip__acts { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 4px; }
+.slip__acts span { display: grid; place-items: center; height: 38px; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+.slip__acts .fix { border: 1px solid color-mix(in oklab, var(--a-ink) 18%, transparent); }
+.slip__acts .ok { background: var(--a-ink); color: #fff; }
+.slip__note { font-size: 11.5px; color: var(--a-muted); text-align: center; }
+.chat__ask { justify-self: start; max-width: 84%; padding: 10px 12px; border-radius: 18px 18px 18px 4px; background: var(--a-soft); font-size: 13.5px; line-height: 1.45; }
+
+/* WhatsApp, as Mama Ngozi sees it on her own phone */
+.wa-top { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; background: #f0ede7; border-bottom: 1px solid var(--a-line); }
+.wa-top .av { width: 34px; height: 34px; }
+.wa-top b { display: block; font-size: 15px; font-weight: 500; }
+.wa-top small { font-size: 12px; color: var(--a-muted); }
+.wa-top .back { width: 18px; height: 18px; color: var(--a-ink); }
+.wa-body { flex: 1; padding: 12px; display: grid; align-content: start; gap: 8px; background: #efe9df; }
+.wa-day { justify-self: center; padding: 4px 10px; border-radius: 8px; background: #fff; font-size: 11.5px; color: var(--a-muted); }
+.wa-in { justify-self: start; max-width: 88%; padding: 9px 11px 6px; border-radius: 4px 14px 14px 14px; background: #fff; font-size: 14px; line-height: 1.5; box-shadow: 0 1px 1px rgb(0 0 0 / .06); }
+.wa-in time { display: block; text-align: right; font-size: 11px; color: var(--a-muted); margin-top: 2px; }
+.wa-in.prev { color: var(--a-muted); font-size: 13px; }
+.wa-out { justify-self: end; max-width: 80%; padding: 9px 11px 6px; border-radius: 14px 4px 14px 14px; background: #d9f2d0; font-size: 13px; line-height: 1.5; color: var(--a-muted); }
+.wa-out time { display: block; text-align: right; font-size: 11px; margin-top: 2px; }
+.chat-bar { background: var(--a-bg); border-top: 1px solid var(--a-line); padding-top: 10px; }
+.chat-bar span { background: var(--a-soft); }
+.chat-bar i { background: var(--a-ink); }
+.hero__cta .btn, .close--word .btn { height: 64px; padding-inline: var(--s-6); font-size: var(--t-lead); }
+@media (max-width: 1023px) { .hero__cta .btn, .close--word .btn { height: 56px; } }
+
+.wa-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 18px; background: #efe9df; }
+.wa-bar span { flex: 1; height: 40px; border-radius: 999px; background: #fff; display: flex; align-items: center; padding-left: 16px; font-size: 13.5px; color: var(--a-muted); }
+.wa-bar i { width: 40px; height: 40px; border-radius: 50%; background: var(--a-wa); }
+
+/* the hero collage: the phone stands whole on the lit ground, small output cards beside it */
+.hero--triptych .ly-collage { border-radius: var(--r-lg); overflow: hidden; background: var(--ground-bg); }
+.ly-collage > .ly-piece.ph-piece { left: 5%; top: 56px; translate: none; background: none; box-shadow: none; border-radius: 48px; overflow: visible; z-index: 1; }
+.ly-collage .out { position: absolute; z-index: 2; padding: 14px 16px; display: grid; align-content: start; gap: 10px; background: #fffdf9; color: #17130e; font-family: var(--font-text); border-radius: 18px; }
+.out__lbl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #675f55; }
+.out__lbl img { width: 16px; height: 16px; }
+.out p { margin: 0; font-size: 14px; line-height: 1.45; }
+.out .q { font-weight: 500; }
+.out .mono { font: 500 14px/1.3 var(--font-text); font-variant-numeric: tabular-nums; }
+.out .ln { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; padding-top: 6px; border-top: 1px dashed rgb(23 19 14 / .16); }
+.rank { list-style: none; margin: 0; padding: 0; display: grid; }
+.rank li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--a-line, rgb(0 0 0 / .1)); font-size: 14px; }
+.rank em { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+.out__foot { font-size: 12.5px; color: #675f55; margin: 0; }
+.out .ln em { font: normal 500 14px/1.3 var(--font-text); font-variant-numeric: tabular-nums; }
+.out .chipok { justify-self: start; font-size: 12.5px; font-weight: 500; color: #17703f; background: #e3f3e8; padding: 4px 9px; border-radius: 999px; }
+.out .chipask { justify-self: start; font-size: 12.5px; font-weight: 500; color: #7d5a17; background: #f3e7cc; padding: 4px 9px; border-radius: 999px; }
+.out .stamp { min-height: 28px; }
+
+/* below 1024 the collage stacks under the words: the phone stays left, the cards beside it while they fit */
+@media (max-width: 1023px) {
+  .ly-collage > .ly-piece.ph-piece { left: max(16px, 6%); top: 24px; translate: none; }
+  .hero--triptych .ly-collage { -webkit-mask: linear-gradient(#000 calc(100% - 40px), transparent); mask: linear-gradient(#000 calc(100% - 40px), transparent); }
+}
+/* a phone: the phone alone, centred, cut by the collage's foot under a fade; the cards wait for a wider screen */
+@media (max-width: 639px) {
+  .ly-collage > .ly-piece.ph-piece { left: 50%; top: 16px; translate: -50% 0; }
+  .ly-collage > .ly-collage__set { display: none; }
+}
+
+/* split frames: the phone rises from the frame's foot */
+.frame > .stage > .at-rise.ph-rise { --ax: calc(50% - 162px); --ay: 48px; }
+.frame .ph-rise .ph { --k: .9; height: 640px; }
+@media (max-width: 639px) {
+  .frame > .stage > .at-rise.ph-rise { --ax: calc(50% - 144px); --ay: 24px; left: var(--ax); right: auto; }
+  .frame .ph-rise .ph { --k: .8; }
+  .frame--split:has(.ph-rise) { --ratio: 140%; }
+  .grid.fill > .frame--fill:has(.ph-rise), .grid.fill > .frame--dg { flex: none; height: auto; }
+  .frame--dg { --ratio: 110%; }
+  .frame .wa-out, .frame .wa-in.prev, .frame .wa-day:first-child { display: none; }
+}
+
+/* the rules table */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rule { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.rule__text { grid-column: 1 / span 6; display: grid; gap: var(--s-1); padding-right: var(--s-4); }
+.rule__text h3 { font-size: var(--t-card); line-height: 1.3; margin: 0; font-weight: 500; letter-spacing: -0.01em; }
+.rule__text p { margin: 0; color: color-mix(in oklab, var(--ink) 84%, transparent); }
+.rule__ev { grid-column: 7 / span 6; min-height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 var(--s-5); border-radius: var(--r-md);
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--accent) 14%, var(--surface)), var(--surface) 62%);
+  font: 500 17px/1.3 var(--font-text); color: var(--ink); font-variant-numeric: tabular-nums; }
+.rule__ev .num { font: 400 24px/1 var(--font-display); letter-spacing: -0.02em; }
+.rule__ev .k { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; }
+.rule__ev .muted { color: var(--muted); }
+.rule__ev img { width: 22px; height: 22px; }
+.rule__ev svg { width: 16px; height: 16px; color: var(--accent); }
+@media (max-width: 1023px) {
+  .rule { row-gap: var(--s-3); padding-block: var(--s-4); }
+  .rule__text, .rule__ev { grid-column: 1 / -1; padding-right: 0; }
+  .rule__ev { min-height: 80px; }
+}
+@media (max-width: 639px) { .rule__ev { font-size: 15px; flex-wrap: wrap; row-gap: 4px; padding-block: var(--s-3); } .rule__ev .num { font-size: 20px; } }
+
+/* the statement */
+.section--statement .mo-lt__type { font-size: clamp(56px, 8.2vw, 124px); line-height: .98; letter-spacing: var(--display-tracking-xl); max-width: 11ch; text-wrap: balance; }
+.section--statement .statement__lead { margin-top: var(--s-7); max-width: 46ch; font-size: var(--t-lead); line-height: 1.55; color: color-mix(in oklab, var(--ink) 84%, transparent); }
+.statement__row { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+.statement__row .statement__lead { grid-column: 1 / span 6; margin-top: 0; }
+.statement__figs { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+.statement__figs div { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-1); }
+.statement__figs dt { font-size: var(--t-small); color: var(--muted); }
+.statement__figs dd { margin: 0; font: 400 28px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .statement__figs { grid-template-columns: 1fr; } .statement__figs div { grid-template-columns: 1fr auto; align-items: baseline; padding-block: var(--s-3); } .statement__figs dd { font-size: 24px; } }
+@media (max-width: 1023px) {
+  .statement__row { display: grid; grid-template-columns: 1fr; row-gap: var(--s-7); }
+  .statement__row .statement__lead, .statement__figs { grid-column: 1 / -1; }
+}
+
+/* the reminder points, the status facts */
+.points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.points li { display: block; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.points b { font-weight: 500; }
+.points .sub { display: block; }
+.points span { color: color-mix(in oklab, var(--ink) 84%, transparent); }
+
+.limits { margin: 0; padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--t-body); color: color-mix(in oklab, var(--ink) 84%, transparent); }
+.stack-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip-ic { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.chip-ic img { width: 20px; height: 20px; }
+.frame--dg { display: block; --card: #efe6d4; --frag: #fffdf9; }
+.frame--dg .dg { position: absolute; inset: 0; height: 100%; display: grid; place-items: center; }
+.links-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+.menu-mini { display: grid; gap: 6px; width: 220px; padding: 12px 14px; border-radius: 14px; background: #fffdf9; color: #17130e; font: 13px/1.35 var(--font-text); }
+.menu-mini em { font: normal 500 13px/1.2 var(--font-mono); color: #7d5a17; }
+.menu-mini b { font-weight: 500; }
+
+/* rhythm: rule numbers, two-screen splits on narrow screens */
+.rule__n { display: inline-block; min-width: 2.2em; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 400; }
+section#rules h2 { font-size: clamp(32px, 3.4vw, 48px); }
+.rules--more { border-top: 0; margin-top: 10px; }
+@media (min-width: 1024px) { #rules > .wrap > .group { flex: none; } }
+.close__word { line-height: 1.02; }
+.limits { border-top: 0; padding-top: 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero__cta .btn { width: auto; }
+}
+@media (max-width: 1023px) {
+  .rule__ev { justify-self: start; width: min(78%, 440px); }
+  #rules { --h: 2; }
+  #rules > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  #rules > .wrap > .group { min-height: 0; }
+}
+@media (max-width: 639px) {
+  #book, #reminder, #status { --h: 2; }
+  :is(#book, #reminder, #status) > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  :is(#book, #reminder, #status) > .wrap > .grid { display: contents; }
+  :is(#book, #reminder, #status) > .wrap > .grid > .frame { height: auto !important; min-height: 0; align-self: stretch; --ratio: 0px; }
+}
+@media (max-width: 639px) {
+  section#rules h2 { font-size: 30px; line-height: 1.1; }
+  #rules .rule { row-gap: var(--s-2); }
+  #rules .rule__text h3 { font-size: 17px; }
+  #rules .rule__text p { font-size: 15px; line-height: 1.45; }
+  #rules .rule__ev { min-height: 56px; width: 100%; max-width: 330px; }
+  footer.closing .closing__links > .grid > .span-4.stack-4 { display: none; }
+  footer.closing .closing__links { gap: var(--s-4); }
+}
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software; kind software)
+     deal: hero triptych, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band (the white
+     .ground-inverse band on this dark page), buttons solid, mark wordmark, palette warm-black-gold, type funnel,
+     radius round, lit ground sand, effect grain-gradient (the hero collage's ground)
+     moments: line-carries-colour (#reminder: night turns to daylight as the reader changes to the customer),
+     liquid-type (#outside: the statement headline ripples under the pointer)
+     signature: swipe a debtor row in the hero phone to "Paid back" (or focus it and press Enter) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">OwoBook</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#book">Book <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">In the book</p>
+              <a href="#book">Write a sale<span>One line becomes a slip</span></a>
+              <a href="#rules">Confirm the slip<span>Nothing saved without you</span></a>
+              <a href="#outside">Late debts<span>The late ones come first</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Customers who owe</p>
+              <a href="#reminder">Reminders<span>Polite Pidgin, sent by you</span></a>
+              <a href="#rules">Paid back<span>Say “Tunde don pay”</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#status">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px" aria-hidden="true">
+                <div class="menu-mini"><b>Slip · Example shop</b><span>Mama Ngozi owes <em>₦25,000</em></span><span>Due Friday</span></div>
+              </div></div></div>
+              <span class="t-card">Beta at Zura Hack</span>
+              <span class="t-small muted">Free, open source, MIT</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#reminder">Reminders</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rules">Rules</a></div>
+      <div class="nav__item"><a class="nav__link" href="#status">Status</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/signin">Open my own book</a>
+      <a class="btn btn--primary" href="/app?demo=1">Try the demo shop</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" class="ph__glyph"/><path d="M8 4.8V8l2.2 1.4" class="ph__glyph"/></symbol>
+  <symbol id="g-late" viewBox="0 0 16 16"><path d="M8 2.2 14.4 13.4H1.6Z" class="ph__glyph"/><path d="M8 6.6v3M8 11.6v.1" class="ph__glyph"/></symbol>
+  <symbol id="g-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" class="ph__glyph"/><path d="m5.2 8.2 1.9 1.9 3.8-4" class="ph__glyph"/></symbol>
+  <symbol id="g-swipe" viewBox="0 0 16 16"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" class="ph__glyph"/></symbol>
+</svg>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Credit book for market traders</h1>
+        <p class="hero__lead">Tell OwoBook who took goods and what remains, in Pidgin or English. It keeps the list, flags who is late and drafts a polite reminder you send from WhatsApp. Free beta, December 2026.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" data-fx="grain-gradient" data-fx-seed="11" role="group" aria-label="The Example shop demo on a phone: money owed by three customers, with Mama Ngozi's reminder drafted">
+        <div class="ly-piece ph-piece at-rise" data-enter-media>
+          <div class="ph ui ui-phone" data-ph data-shop>
+            <div class="ph__screen">
+              <div class="ph__status" aria-hidden="true"><span>6:42</span><i></i></div>
+              <div class="ph__top">
+                <span class="ph__shop">Example shop · demo</span>
+                <p class="ph__title">Who dey owe me</p>
+              </div>
+              <div class="ph__sum">
+                <span class="ph__label">Money wey dey outside</span>
+                <b class="ph__total" aria-live="polite"><span class="n">₦</span><span data-total>42,000</span></b>
+                <div class="ph__bar" aria-hidden="true"><i class="is-late" data-bar-late style="flex-grow: 12000"></i><i data-bar-due style="flex-grow: 30000"></i></div>
+                <div class="ph__meta"><span data-count>3 customers</span><b><svg aria-hidden="true"><use href="#g-late"/></svg><span data-late>1 late · ₦12,000</span></b></div>
+                
+              </div>
+              <div class="ph__hint"><span>Late first</span><span>Tap Remind for a draft</span></div>
+              <ul class="ph__list">
+                <li class="debt" data-name="Brother Tunde" data-amt="12000" data-late="1">
+                  <div class="debt__card">
+                    <span class="av" style="--c:#e8d9bd" aria-hidden="true">BT</span>
+                    <span class="debt__who"><b>Brother Tunde</b><span class="st st--late" data-st><svg aria-hidden="true"><use href="#g-late"/></svg>3 days late</span></span>
+                    <span class="debt__end"><span class="debt__amt"><span class="n">₦</span>12,000</span><button class="debt__btn" type="button" aria-expanded="false">Remind</button></span>
+                  </div>
+                  <div class="debt__draft"></div>
+                </li>
+                <li class="debt is-open" data-name="Mama Ngozi" data-amt="25000" data-item="3 bags of rice">
+                  <div class="debt__card">
+                    <span class="av" style="--c:#f0d3c4" aria-hidden="true">MN</span>
+                    <span class="debt__who"><b>Mama Ngozi</b><span class="st st--due" data-st><svg aria-hidden="true"><use href="#g-clock"/></svg>Due tomorrow</span></span>
+                    <span class="debt__end"><span class="debt__amt"><span class="n">₦</span>25,000</span><button class="debt__btn" type="button" aria-expanded="true">Remind</button></span>
+                  </div>
+                  <div class="debt__draft">
+                    <p>Good evening Mama Ngozi, abeg no vex. Na small reminder for the ₦25,000 balance on the 3 bags of rice. We talk say Friday. Anytime e reach you, I dey shop. Thank you well well.</p>
+                    <small>Drafted by Claude from the book. You can change am.</small>
+                    <div class="draft__acts"><span class="ghost">Edit</span><span class="wa"><img src="/site/assets/icons/whatsapp.svg" alt="">Open in WhatsApp</span></div>
+                  </div>
+                </li>
+                <li class="debt" data-name="Aunty Ada" data-amt="5000">
+                  <div class="debt__card">
+                    <span class="av" style="--c:#cfe0e3" aria-hidden="true">AA</span>
+                    <span class="debt__who"><b>Aunty Ada</b><span class="st st--due" data-st><svg aria-hidden="true"><use href="#g-clock"/></svg>No date set</span></span>
+                    <span class="debt__end"><span class="debt__amt"><span class="n">₦</span>5,000</span><button class="debt__btn" type="button" aria-expanded="false">Remind</button></span>
+                  </div>
+                  <div class="debt__draft"></div>
+                </li>
+              </ul>
+              <div class="ph__tabs" aria-hidden="true">
+                <span><svg class="ph__glyph" viewBox="0 0 18 18"><path d="M3.5 3h9a2 2 0 0 1 2 2v10h-9a2 2 0 0 1-2-2z"/><path d="M6.5 6.5h5M6.5 9.5h5"/></svg>Book</span>
+                <span class="on"><svg class="ph__glyph" viewBox="0 0 18 18"><circle cx="9" cy="6.5" r="3"/><path d="M3.5 15c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg>Owe me</span>
+                <span><svg class="ph__glyph" viewBox="0 0 18 18"><path d="M3 4.5h12v8H8l-3.5 2.5v-2.5H3z"/></svg>Ask</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece out" style="left: 63%; top: 8%; width: 33%">
+            <span class="out__lbl"><img src="/site/assets/icons/whatsapp.svg" alt="">From your own phone</span>
+            <p>The reminder opens in WhatsApp with the text ready. You read it and press send.</p>
+          </div>
+          <div class="ly-piece out" style="left: 63%; top: 52%; width: 33%; height: 44%">
+            <span class="out__lbl"><img src="/site/assets/icons/claude.svg" alt="">Ask the book</span>
+            <p class="q">“Who dey owe me pass?”</p>
+            <ol class="rank"><li><span>Mama Ngozi</span><em>₦25,000</em></li><li><span>Brother Tunde</span><em>₦12,000</em></li><li><span>Aunty Ada</span><em>₦5,000</em></li></ol>
+            <p class="out__foot">Added from 4 saved entries.</p>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece out" style="left: 63%; top: 8%; width: 33%">
+            <span class="out__lbl">You said</span>
+            <p>“I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday.”</p>
+          </div>
+          <div class="ly-piece out" style="left: 63%; top: 52%; width: 33%; height: 44%">
+            <span class="out__lbl">Slip, waiting for you</span>
+            <div class="ln"><span>Sale</span><em>₦45,000</em></div>
+            <div class="ln"><span>Owes, Fri</span><em>₦25,000</em></div>
+            <span class="chipok">Saved after Confirm</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece out" style="left: 63%; top: 8%; width: 33%">
+            <span class="out__lbl">You said</span>
+            <p>“Chidi carry 2 phone case, e go pay later.”</p>
+          </div>
+          <div class="ly-piece out" style="left: 63%; top: 52%; width: 33%; height: 44%">
+            <span class="out__lbl"><img src="/site/assets/icons/claude.svg" alt="">One question first</span>
+            <p>How much for one phone case?</p>
+            <span class="chipask">Nothing saved yet</span>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="/app?demo=1">Try the demo shop</a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 split-col">
+          <h2 id="book-h">OwoBook takes a credit sale in one line</h2>
+          <p class="t-lead">Type or say it the way you talk. OwoBook turns the line into a slip. Only your Confirm writes it in the book.</p>
+          <ul class="points">
+            <li><b>Pidgin or English</b><span class="sub">Typed or spoken, the way you talk.</span></li>
+            <li><b>One question when something is missing</b><span class="sub">A price or a name, never a guess.</span></li>
+            <li><b>Confirm writes it once</b><span class="sub">Tap twice and the book still holds one entry.</span></li>
+          </ul>
+          <p><a class="link" href="#rules">See the six rules</a></p>
+        </div>
+        <div class="frame frame--split frame--lit frame--fill span-6 start-7" role="img" aria-label="The Example shop chat: the trader's spoken line about 3 bags of rice for Mama Ngozi, and the slip OwoBook proposes, waiting for Confirm">
+          <div class="stage stage--fade-b">
+            <div class="at-rise ph-rise" aria-hidden="true">
+              <div class="ph ui ui-phone">
+                <div class="ph__screen">
+                  <div class="ph__status"><span>4:15</span><i></i></div>
+                  <div class="ph__top"><span class="ph__shop">Example shop · demo</span><p class="ph__title">Book</p></div>
+                  <div class="chat">
+                    <span class="chat__day">Today</span>
+                    <div class="chat__me"><small><i></i>0:07</small>I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday.</div>
+                    <div class="slip">
+                      <div class="slip__head"><b>Slip</b><span>Check am before e enter book</span></div>
+                      <div class="slip__row"><span>Sale · 3 bags rice</span><em>₦45,000</em><small>To Mama Ngozi</small></div>
+                      <div class="slip__row"><span>Paid now</span><em>₦20,000</em><small>Cash</small></div>
+                      <div class="slip__row slip__row--owe"><span>Mama Ngozi owes</span><em>₦25,000</em><small>Due Friday</small></div>
+                      <div class="slip__acts"><span class="fix">Fix</span><span class="ok">Confirm</span></div>
+                      <span class="slip__note">Saved only after you confirm.</span>
+                    </div>
+                  </div>
+                  <div class="wa-bar chat-bar"><span>Type or hold to talk</span><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="reminder" aria-labelledby="reminder-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 split-col">
+          <h2 id="reminder-h">The OwoBook reminder Mama Ngozi receives</h2>
+          <p class="t-lead">She never chose OwoBook, so the message is written for her: clear about the money, kind about the asking.</p>
+          <ul class="points">
+            <li><b>Her name, the amount and the day</b><span class="sub">Said once, in Pidgin, with a thank-you.</span></li>
+            <li><b>No threats and no group posts</b><span class="sub">A private message between you and her.</span></li>
+            <li><b>From your own WhatsApp number</b><span class="sub">OwoBook never messages your customers.</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--split frame--lit frame--fill span-6 start-7" role="img" aria-label="Mama Ngozi's WhatsApp chat with the Example shop, showing the polite reminder about her ₦25,000 balance">
+          <div class="stage stage--fade-b">
+            <div class="at-rise ph-rise" aria-hidden="true">
+              <div class="ph ui ui-phone">
+                <div class="ph__screen">
+                  <div class="ph__status" style="background:#f0ede7"><span>7:42</span><i></i></div>
+                  <div class="wa-top">
+                    <svg class="back ph__glyph" viewBox="0 0 18 18"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg>
+                    <span class="av" style="--c:#e4dccb">ES</span>
+                    <span><b>Example shop</b><small>Rice and provisions</small></span>
+                  </div>
+                  <div class="wa-body">
+                    <span class="wa-day">Tuesday</span>
+                    <div class="wa-out">Abeg keep 3 bags of rice for me, I go come carry am.<time>10:52</time></div>
+                    <div class="wa-in prev">Your 3 bags of rice don ready. ₦45,000, you pay ₦20,000.<time>11:05</time></div>
+                    <span class="wa-day">Today</span>
+                    <div class="wa-in">Good evening Mama Ngozi, abeg no vex. Na small reminder for the ₦25,000 balance on the 3 bags of rice. We talk say Friday. Anytime e reach you, I dey shop. Thank you well well.<time>7:42 pm</time></div>
+                  </div>
+                  <div class="wa-bar"><span>Message</span><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="group">
+      <div class="section-head">
+        <h2 id="rules-h">Six rules OwoBook keeps in code</h2>
+        <p class="t-lead">Each one is checked by tests or by the Pidgin eval in the repo.</p>
+      </div>
+      <ul class="rules">
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">01</span>Nothing is written without your confirm</h3><p>Claude can only propose a slip. Tap Confirm twice and the server writes it once.</p></div>
+          <div class="rule__ev" role="img" aria-label="Confirm pressed twice, one entry written"><span class="k">Confirm ×2</span><span>1 entry written</span></div>
+        </li>
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">02</span>Every number comes from the book</h3><p>Totals, profit and debts are added by the server from saved entries. The AI only words them.</p></div>
+          <div class="rule__ev" role="img" aria-label="₦42,000 outside, added from 4 saved entries"><span class="num">₦42,000</span><span class="muted">added from 4 saved entries</span></div>
+        </li>
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">03</span>When the line is unclear, it asks</h3><p>A missing price, customer or item gets one short question. Nothing is guessed or saved.</p></div>
+          <div class="rule__ev" role="img" aria-label="OwoBook asks how much for one phone case">How much for one phone case?</div>
+        </li>
+        </ul>
+      </div>
+      <div class="group">
+      <ul class="rules rules--more">
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">04</span>Money is counted in kobo</h3><p>Whole numbers with no rounding drift, shown to you in naira.</p></div>
+          <div class="rule__ev" role="img" aria-label="4,500,000 kobo shown as ₦45,000"><span class="muted">4,500,000 kobo</span><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#g-swipe"/></svg><span class="num">₦45,000</span></div>
+        </li>
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">05</span>Reminders go from your phone</h3><p>OwoBook opens WhatsApp with the text in it. You press send, or you don’t.</p></div>
+          <div class="rule__ev" role="img" aria-label="Open in WhatsApp, you press send"><img src="/site/assets/icons/whatsapp.svg" alt="">Open in WhatsApp</div>
+        </li>
+        <li class="rule">
+          <div class="rule__text"><h3><span class="rule__n">06</span>The demo shop is yours alone</h3><p>Each visitor gets a private copy of the example shop, deleted after 24 hours.</p></div>
+          <div class="rule__ev" role="img" aria-label="Demo shop, deleted after 24 hours"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#g-clock"/></svg>Demo shop · deleted after 24&nbsp;h</div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--statement" id="outside" aria-labelledby="outside-h">
+    <div class="wrap">
+      <div data-moment="liquid-type" data-moment-opts='{"strength": 0.9}'>
+        <h2 class="mo-lt__type" id="outside-h">Forgotten debts cost the shop</h2>
+        <div class="statement__row">
+          <p class="statement__lead">An exercise book will not tell you that Brother Tunde is three days late. OwoBook keeps each credit sale with its day and puts the late ones first.</p>
+          <dl class="statement__figs" aria-label="The Example shop today">
+            <div><dt>Example shop, outside</dt><dd>₦42,000</dd></div>
+            <div><dt>Late</dt><dd>₦12,000</dd></div>
+            <div><dt>Customers</dt><dd>3</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="status" aria-labelledby="status-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 split-col">
+          <h2 id="status-h">Beta, free and open source</h2>
+          <p class="t-lead">OwoBook was built for Zura Hack: Beta Edition, December 2026, in the AI and agents track. The code is public under the MIT licence.</p>
+          <p class="limits">Beta. Free. Your book stays yours; demo shops are wiped after 24&nbsp;h. Open my own book signs you in with an email link.</p>
+          <div class="stack-row">
+            <span class="chip-ic"><img src="/site/assets/icons/claude.svg" alt="">Claude by Anthropic</span>
+            <span class="chip-ic"><img src="/site/assets/icons/supabase.svg" alt="">Supabase</span>
+            <span class="chip-ic"><img class="ic-ink" src="/site/assets/icons/vercel.svg" alt="">Vercel</span>
+          </div>
+          <div class="links-row">
+            <a class="link" href="https://www.zura.com.ng/hackathon/beta-edition">Read the Zura Hack brief</a>
+            <a class="link" href="https://github.com/duongnq2798/owobook">See the source on GitHub</a>
+          </div>
+        </div>
+        <div class="frame frame--split frame--lit frame--fill frame--dg span-6 start-7">
+          <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "lanes", "motion": {"pulse": "none"}, "alt": "Your line goes to Claude, which proposes a slip for you to confirm, saves confirmed entries in the Supabase book and drafts a reminder you send from WhatsApp.", "input": {"label": "Your line", "icon": "ui:mic", "sub": "Pidgin or English"}, "core": {"label": "Claude", "icon": "claude"}, "lanes": [{"label": "Slip to confirm", "icon": "ui:check", "done": true, "sub": "You tap Confirm"}, {"label": "Saved in the book", "icon": "supabase", "done": true, "sub": "Supabase"}, {"label": "Reminder drafted", "icon": "whatsapp", "done": true, "sub": "You press send"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Try the demo shop</h2><p class="t-lead">A private copy of the Example shop, with its three customers who owe, wiped after 24 hours.</p></div>
+        <a class="btn btn--primary" href="/app?demo=1">Try the demo shop<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">OwoBook</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">OwoBook</a>
+          <p class="footer__lede">The credit book for market traders.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Book</h3><ul><li><a href="#book">Write a sale</a></li><li><a href="#outside">Late debts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Reminders</h3><ul><li><a href="#reminder">What she receives</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Rules</h3><ul><li><a href="#rules">Six rules</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Status</h3><ul><li><a href="#status">Beta and source</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 OwoBook</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/site/assets/system.js"></script>
+<script type="module" src="/site/assets/motion/motion.js"></script>
+<script type="module" src="/site/assets/layout/layout.js"></script>
+<script type="module" src="/site/assets/diagrams/mount.js"></script>
+<script type="module">
+/* the hero phone: Remind opens that customer's draft, as the app drafts it from the book. */
+const shop = document.querySelector('[data-shop]');
+if (shop) {
+  const fmt = n => n.toLocaleString('en-NG');
+  const rows = [...shop.querySelectorAll('.debt')];
+  const draft = r => {
+    const amt = fmt(+r.dataset.amt), item = r.dataset.item;
+    const what = item ? `the ₦${amt} balance on the ${item}` : `the ₦${amt} wey remain`;
+    const line = r.querySelector('.st--late')
+      ? `Good afternoon ${r.dataset.name}, hope say all dey well. Na small reminder for ${what}. If you fit pay part this week, e go help me well. Thank you.`
+      : `Good evening ${r.dataset.name}, abeg no vex. Na small reminder for ${what}. Anytime e reach you, I dey shop. Thank you well well.`;
+    return `<p>${line}</p><small>Drafted by Claude from the book. You can change am.</small><div class="draft__acts"><span class="ghost">Edit</span><span class="wa"><img src="/site/assets/icons/whatsapp.svg" alt="">Open in WhatsApp</span></div>`;
+  };
+  rows.forEach(r => {
+    const btn = r.querySelector('.debt__btn');
+    btn.setAttribute('aria-label', `Show the reminder for ${r.dataset.name}`);
+    btn.addEventListener('click', () => {
+      const open = !r.classList.contains('is-open');
+      rows.forEach(o => { o.classList.remove('is-open'); o.querySelector('.debt__btn').setAttribute('aria-expanded', 'false'); });
+      if (open) { const d = r.querySelector('.debt__draft'); if (!d.innerHTML.trim()) d.innerHTML = draft(r); r.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  /* the phone stands whole in the collage: scaled to the collage's height, never under .78 */
+  const piece = shop.closest('.ly-collage');
+  const fit = () => {
+    const w = piece.clientWidth;
+    const k = innerWidth < 640 ? Math.min(.86, (w - 32) / 360) : Math.max(.78, Math.min(1, (w * .56) / 360));
+    shop.style.setProperty('--k', k.toFixed(3));
+  };
+  new ResizeObserver(fit).observe(piece); fit();
+}
+</script>
+</body>
+</html>
