@@ -37,6 +37,8 @@ The **demo shop** gives every visitor a private copy of an example shop (a week 
 | Reminders go from your phone | `wa.me` link with the text; OwoBook never messages customers |
 | A demo shop is yours alone | Signed HMAC cookie, per-shop queries, 30-message cap, 24 h expiry. Tests: `tests/routes.test.ts` |
 
+Pidgin eval: 30/30 cases pass against `claude-sonnet-5-5` (18 Dec 2026; `npm run eval`).
+
 Limits: beta; no offline mode yet; voice input uses the browser's speech recognition where available (Chrome on Android); the eval measures the agent on 30 written cases, not on real traders.
 
 ## How it is built
