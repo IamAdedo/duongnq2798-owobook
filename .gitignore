@@ -48,3 +48,5 @@ next-env.d.ts
 # design tool scratch
 **/.taste-skill/
 **/.hallmark/
+/test-results/
+/playwright-report/
