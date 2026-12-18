@@ -1,0 +1,37 @@
+// Records a silent phone-size walkthrough of the live app. Usage: node scripts/record-demo.mjs [baseUrl]
+import { chromium } from "@playwright/test";
+const base = process.argv[2] ?? "https://owobook-lemon.vercel.app";
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? "chrome" });
+const size = { width: 390, height: 844 };
+const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 2, isMobile: true, hasTouch: true, recordVideo: { dir: ".superpowers/video", size } });
+const page = await ctx.newPage();
+const pause = (ms) => page.waitForTimeout(ms);
+await page.goto(base + "/"); await pause(3500);
+await page.mouse.wheel(0, 900); await pause(2000); await page.mouse.wheel(0, -900); await pause(800);
+await page.getByRole("link", { name: "Try the demo shop" }).first().click();
+await page.getByRole("heading", { name: /Tell the book/ }).waitFor({ timeout: 30000 }); await pause(1500);
+const box = page.getByLabel("What happened in the shop");
+await box.click();
+await box.pressSequentially("I sell 3 bag rice 45k give Mama Ngozi, she pay 20k, remain go come Friday", { delay: 35 });
+await pause(600);
+await page.getByRole("button", { name: "Send" }).click();
+await page.getByTestId("slip").waitFor({ timeout: 60000 }); await pause(3500);
+const b = await page.getByTestId("slip").boundingBox();
+await page.mouse.move(b.x + 30, b.y + 40); await page.mouse.down();
+for (let i = 1; i <= 16; i++) { await page.mouse.move(b.x + 30 + i * b.width * 0.045, b.y + 40); await pause(25); }
+await page.mouse.up();
+await page.getByTestId("slip-saved").waitFor(); await pause(1800);
+await page.getByRole("button", { name: "Confirm again" }).click(); await pause(2500);
+await page.getByRole("link", { name: "Owed" }).click();
+await page.getByTestId("outside-total").waitFor(); await pause(2500);
+await page.getByRole("button", { name: "Draft a reminder for Brother Tunde" }).click();
+await page.getByTestId("reminder").waitFor({ timeout: 60000 }); await pause(4500);
+await page.getByRole("link", { name: "Summary" }).click();
+await page.getByRole("button", { name: "This week" }).click();
+await page.getByTestId("lines").waitFor(); await pause(1500);
+await page.getByRole("button", { name: /^Sales/ }).click(); await pause(3000);
+await page.getByRole("button", { name: /^Spent/ }).click(); await pause(3000);
+await page.goto(base + "/#rules"); await pause(4000);
+const path = await page.video().path();
+await ctx.close(); await browser.close();
+console.log(path);
