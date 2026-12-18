@@ -10,6 +10,7 @@ vi.mock("next/headers", () => ({
 const { POST: confirm } = await import("@/app/api/entries/confirm/route");
 const { POST: startDemo } = await import("@/app/api/demo/route");
 const { GET: getDebtors } = await import("@/app/api/debtors/route");
+const { GET: getSummary } = await import("@/app/api/summary/route");
 const { getRepo } = await import("@/lib/repo");
 const { demoCookie, verifyDemoCookie } = await import("@/lib/session");
 
@@ -56,5 +57,17 @@ describe("POST /api/demo", () => {
     cookieValue = demoCookie(shopId);
     const { debtors } = await (await getDebtors()).json();
     expect(debtors.length).toBe(3);
+  });
+});
+
+describe("GET /api/summary", () => {
+  it("returns the lines each total is added from", async () => {
+    const { shopId } = await (await startDemo()).json();
+    cookieValue = demoCookie(shopId);
+    const body = await (await getSummary(new Request("http://x/api/summary?period=this_week"))).json();
+    const sum = (kinds: string[]) => body.lines.filter((l: { type: string }) => kinds.includes(l.type)).reduce((a: number, l: { amountKobo: number }) => a + l.amountKobo, 0);
+    expect(sum(["sale"])).toBe(body.summary.salesKobo);
+    expect(sum(["purchase", "expense"])).toBe(body.summary.purchasesKobo + body.summary.expensesKobo);
+    expect(body.lines[0]).toHaveProperty("customerName");
   });
 });

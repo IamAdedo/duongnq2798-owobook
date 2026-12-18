@@ -13,7 +13,11 @@ export const fakeClient: ModelClient = {
     const last = p.messages.at(-1)!;
     if (Array.isArray(last.content) && last.content.some((b) => b.type === "tool_result")) {
       const first = p.messages.findLast((m) => m.role === "user" && typeof m.content === "string")!.content as string;
-      return say(first.toLowerCase().startsWith("remind") ? "Good evening Mama Ngozi, abeg remember the ₦25,000. Thank you. From your shop." : "Check am well, then press Confirm.");
+      if (first.toLowerCase().startsWith("remind")) {
+        const name = first.replace(/^remind\s+/i, "");
+        return say(`Good evening ${name}, abeg remember the money wey remain for the shop. Thank you. From your shop.`);
+      }
+      return say("Check am well, then press Confirm.");
     }
     const text = String(last.content).toLowerCase();
     if (text.startsWith("i sell")) return tool("propose_entries", { entries: [

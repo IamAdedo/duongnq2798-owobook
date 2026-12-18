@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
@@ -26,7 +27,7 @@ export function verifyDemoCookie(v: string | undefined): string | null {
 
 export interface ShopSession { shopId: string; isDemo: boolean }
 
-export async function getShop(): Promise<ShopSession | null> {
+async function loadShop(): Promise<ShopSession | null> {
   const jar = await cookies();
   const demo = verifyDemoCookie(jar.get(DEMO_COOKIE)?.value);
   if (demo) return { shopId: demo, isDemo: true };
@@ -40,3 +41,6 @@ export async function getShop(): Promise<ShopSession | null> {
   const shopId = (await repo.shopForOwner(data.user.id)) ?? (await repo.createShop({ ownerId: data.user.id, isDemo: false, name: "My shop" }));
   return { shopId, isDemo: false };
 }
+
+/** One lookup per request, so two server components never race to create the same shop. */
+export const getShop = cache(loadShop);
