@@ -6,7 +6,7 @@ import { getRepo } from "@/lib/repo";
 import { runAgent, type ModelClient } from "@/lib/agent/run";
 import { allow } from "@/lib/ratelimit";
 
-const Body = z.object({ text: z.string().trim().min(1).max(500) });
+const Body = z.object({ text: z.string().trim().min(1).max(500), standalone: z.boolean().optional() });
 export const DEMO_MESSAGE_LIMIT = 30;
 
 let client: ModelClient | null = null;
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   if (count === null) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (shop.isDemo && count > DEMO_MESSAGE_LIMIT) return NextResponse.json({ error: "limit" }, { status: 429 });
   try {
-    const result = await runAgent({ repo, shopId: shop.shopId, text: body.data.text, now: new Date(), client: await model() });
+    const result = await runAgent({ repo, shopId: shop.shopId, text: body.data.text, now: new Date(), client: await model(), standalone: body.data.standalone });
     return NextResponse.json(result);
   } catch (e) {
     console.error("chat failed", e);

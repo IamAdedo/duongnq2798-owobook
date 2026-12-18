@@ -22,7 +22,7 @@ export function Owed() {
 
   async function remind(d: Debtor) {
     setDrafts((p) => ({ ...p, [d.customerId]: { loading: true } }));
-    const res = await api.chat(`Remind ${d.name}`);
+    const res = await api.chat(`Remind ${d.name}`, true);
     setDrafts((p) => ({ ...p, [d.customerId]: res.ok ? { loading: false, result: res.data } : { loading: false, error: res.error } }));
   }
 

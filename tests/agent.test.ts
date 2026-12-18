@@ -15,6 +15,16 @@ const scripted = (replies: Anthropic.Message[]) => {
 const now = new Date("2026-12-18T10:00:00Z");
 
 describe("runAgent", () => {
+  it("standalone runs (the Owed screen's Remind) neither read nor write the chat history", async () => {
+    const repo = createMemoryRepo(() => now);
+    await repo.appendMessage("s1", { role: "user", content: "earlier line" });
+    await repo.appendMessage("s1", { role: "assistant", content: "earlier reply" });
+    const { calls, client } = scripted([msg([text("Good day Tunde. From your shop.")])]);
+    await runAgent({ repo, shopId: "s1", text: "Remind Brother Tunde", now, client, standalone: true });
+    expect(calls[0]!.messages).toHaveLength(1);
+    expect(await repo.listMessages("s1", 20)).toHaveLength(2);
+  });
+
   it("turns a propose_entries call into a stored pending proposal, nothing written", async () => {
     const repo = createMemoryRepo(() => now);
     const { client } = scripted([

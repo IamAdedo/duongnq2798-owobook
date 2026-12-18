@@ -22,7 +22,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<{ ok: true; dat
 
 export const api = {
   startDemo: () => call<{ shopId: string }>("/api/demo", { method: "POST" }),
-  chat: (text: string) => call<AgentResult>("/api/chat", { method: "POST", body: JSON.stringify({ text }) }),
+  chat: (text: string, standalone = false) => call<AgentResult>("/api/chat", { method: "POST", body: JSON.stringify({ text, standalone }) }),
   confirm: (proposalId: string) => call<{ entries: Entry[] }>("/api/entries/confirm", { method: "POST", body: JSON.stringify({ proposalId }) }),
   debtors: () => call<{ debtors: Debtor[]; isDemo: boolean }>("/api/debtors"),
   summary: (period: "today" | "this_week") =>

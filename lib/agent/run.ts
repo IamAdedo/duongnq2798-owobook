@@ -25,9 +25,10 @@ export function waLink(phone: string | null, text: string): string {
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-export async function runAgent(o: { repo: LedgerRepo; shopId: string; text: string; now: Date; client: ModelClient }): Promise<AgentResult> {
+/** `standalone`: a one-off request (the Owed screen's Remind) that neither reads nor joins the chat history. */
+export async function runAgent(o: { repo: LedgerRepo; shopId: string; text: string; now: Date; client: ModelClient; standalone?: boolean }): Promise<AgentResult> {
   const customers = await o.repo.listCustomers(o.shopId);
-  const history = await o.repo.listMessages(o.shopId, 20);
+  const history = o.standalone ? [] : await o.repo.listMessages(o.shopId, 20);
   const messages: Anthropic.MessageParam[] = [
     ...history.map((m) => ({ role: m.role, content: m.content }) as Anthropic.MessageParam),
     { role: "user", content: o.text },
@@ -68,7 +69,8 @@ export async function runAgent(o: { repo: LedgerRepo; shopId: string; text: stri
   return finish(o, result);
 }
 
-async function finish(o: { repo: LedgerRepo; shopId: string; text: string }, r: AgentResult): Promise<AgentResult> {
+async function finish(o: { repo: LedgerRepo; shopId: string; text: string; standalone?: boolean }, r: AgentResult): Promise<AgentResult> {
+  if (o.standalone) return r;
   await o.repo.appendMessage(o.shopId, { role: "user", content: o.text });
   await o.repo.appendMessage(o.shopId, { role: "assistant", content: r.reply });
   return r;
