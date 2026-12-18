@@ -10,7 +10,7 @@ A Pidgin-speaking AI credit book for market traders: say what you sold, confirm 
 **Links**
 - Code: https://github.com/duongnq2798/owobook
 - Live: https://owobook-lemon.vercel.app
-- Demo video on X: _link after posting (≤ 2 min, #zurahack, tag @zura_hack)_
+- Demo video on X: https://x.com/duongngdev/status/2133790392231546952
 
 ## What it does and how we built it
 
